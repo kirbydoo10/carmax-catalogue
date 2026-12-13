@@ -115,7 +115,7 @@ footer .wm span{color:#c7cfdb}
 </div></section>
 
 <main class="wrap">
-  <div class="res"><h2 id="rtitle">All cars</h2><span>Prices as of December 3, 2026 · subject to change without notice</span></div>
+  <div class="res"><h2 id="rtitle">All cars</h2><span>Prices as of December 14, 2026 · subject to change without notice</span></div>
   <div class="grid" id="grid"></div>
 </main>
 
@@ -139,21 +139,33 @@ const LA_BUTTON = "";           // LiveAgent chat button ID (from carmaxphilippi
 const MOCK = { terms:[12,24,36,48,60], addOnRatePerMonth:0.015 }; // placeholder flat add-on rate
 const DOWNS = [0.30,0.50,0.80];
 const monthly = (fin,n) => Math.round(fin*(1+MOCK.addOnRatePerMonth*n)/n);
+/* ===== UNIT PACKAGES (real) — from FOR AGENTS sheet: GP FIN + AOR tabs =====
+   Amount financed: bank finances at most 93% of the price (GP FIN), else price minus DP.
+   Monthly: ASIALINK, 2022-2026 units (AOR): 60 mos = AF*1.2% + AF/60; 12-48 mos = AF*1.275% + AF/n */
+/* Asialink rates by year model (AOR tab). Monthly = AF x rate + AF / months. No 60 months for 2019 and older. */
+const AL=[ {from:2022, r:{60:.012,48:.01275,36:.01275,24:.01275,12:.01275}},
+           {from:2020, r:{60:.012,48:.013,36:.01275,24:.01275,12:.01275}},
+           {from:2015, r:{48:.013,36:.01225,24:.01225,12:.01325}},
+           {from:0,    r:{48:.01575,36:.015,24:.015,12:.01575}} ];
+const lenderFor=c=>{const b=AL.find(x=>c.year>=x.from);return {terms:Object.keys(b.r).map(Number).sort((a,b)=>b-a),rate:n=>b.r[n]}};
+const PKG={ downs:[30000,50000,80000], maxAF:0.93 };
+function pkg(c){
+  return {real:true, lender:lenderFor(c), cols:PKG.downs.map(down=>({label:`₱${down/1000}K down`,down,fin:Math.min(Math.round(c.price*PKG.maxAF),c.price-down)}))};
+}
+const amort=(L,fin,n)=>Math.round(fin*L.rate(n)+fin/n);
 /* ===== Cars: from NOV_OPS_TRACKER › AVAILABLE UNITS (For Release units excluded) ===== */
 const C = [
 ["1950","2021 Honda Brio V","Gray","Hatchback","Automatic",33624,560000],
 ["2994","2022 Honda Brio V","White","Hatchback","Automatic",65094,585000],
-["8274","2023 Honda Brio V","Gray","Hatchback","Automatic",8809,610000],
 ["7271","2018 Volkswagen Lavida","White","Sedan","Automatic",150,600000,"","150 km"],
 ["5543","2025 Toyota Vios XLE","Black","Sedan","Automatic",27000,650000],
 ["7746","2025 Toyota Vios XLE","Black","Sedan","Automatic",25000,650000],
-["7372","2025 Toyota Vios XLE","Mica Red","Sedan","Automatic",24601,650000],
-["9261","2025 Toyota Vios XLE","Silver","Sedan","Automatic",27000,650000],
 ["3781","2021 Honda City S","Red","Sedan","Automatic",60341,620000],
-["7266","2025 Toyota Vios 1.3 XLE","Silver","Sedan","CVT",20180,650000,"Reserved"],
 ["5265","2019 Hyundai Reina","White","Sedan","Manual",null,400000],
-["6758","2022 Nissan Almera VL Turbo","Orange","Sedan","",53561,620000],
 ["8241","2024 Toyota Vios XLE","Blue","Sedan","Automatic",22000,590000],
+["4769","2023 Toyota Vios XLE","Black","Sedan","Automatic",35000,565000],
+["4005","2024 Toyota Vios XLE","Silver","Sedan","Automatic",27698,595000],
+["3588","2026 Toyota Vios 1.3 XLE","Silver","Sedan","CVT",9059,685000],
 ["8658","2024 Nissan Almera VL","Blue","Sedan","Automatic",6000,760000,"","6K km"],
 ["4935","2024 Nissan Almera VL","Blue","Sedan","Automatic",11150,760000],
 ["9985","2024 Nissan Almera VL","Blue","Sedan","Automatic",6238,760000],
@@ -163,9 +175,9 @@ const C = [
 ["3409","2023 Toyota Rush GR-S","White","SUV","Automatic",37000,830000],
 ["7942","2023 Toyota Veloz V","Black","SUV","Automatic",46000,950000,"","46K km"],
 ["2724","2022 Honda BR-V S","Gray","SUV","Automatic",100300,670000],
-["8593","2024 Nissan Navara Calibre X","Red","Pick-Up","Automatic",33738,1250000],
 ["4313","2018 Nissan NV350","Silver","Van","Manual",73720,800000],
-["6520","2025 Toyota Hilux Tamaraw 2.4 FX","White","Utility Van","Manual",15000,880000]
+["6520","2025 Toyota Hilux Tamaraw 2.4 FX","White","Utility Van","Manual",15000,880000],
+["7010","2026 Toyota Tamaraw","White","Utility Van","Manual",8000,900000]
 ].map(([id,name,color,body,trans,km,price,status,kl])=>({id,name,color,body,trans,km,price,kl,status:status||"",year:+name.slice(0,4)}));
 const TINT={Gray:"#8d939b",White:"#f4f4f2",Black:"#2b2f36","Mica Red":"#a3162a",Red:"#d1242f",Silver:"#c3c8ce",Orange:"#e7792b",Blue:"#2f5fb3",Green:"#3f8a5a",Maroon:"#6e1f2a"};
 const ORDER=["Hatchback","Sedan","SUV","Pick-Up","Van","Utility Van"];
@@ -179,7 +191,7 @@ const car=(col,tall)=>{const f=TINT[col]||"#9aa3ad";return `<svg viewBox="0 0 22
 <path d="M30 64 L48 62" stroke="#fff" stroke-width="3" stroke-linecap="round" opacity=".7"/>
 <circle cx="196" cy="64" r="4" fill="#f2c14e"/><rect x="22" y="70" width="8" height="6" rx="2" fill="#d1242f" opacity=".8"/>
 ${[62,164].map(x=>`<circle cx="${x}" cy="86" r="15" fill="#03295f"/><circle cx="${x}" cy="86" r="6.5" fill="#d9dee3"/>`).join("")}</svg>`};
-const PH=new Set(["5265","2994","7942","9278","8658","7271","9261","5543","4313","7352","3781","1950","3409","8274","8593","2724","6758","6520","2162"]);
+const PH=new Set(["5265","2994","7942","9278","8658","7271","5543","4313","7352","3781","1950","3409","2724","6520","2162"]);
 if(LA_BUTTON){const sc=document.createElement("script");sc.id="la_x2s6df8d";sc.defer=true;sc.src="https://carmaxphilippines.ladesk.com/scripts/track.js";document.head.appendChild(sc);}
 document.addEventListener("click",e=>{const b=e.target.closest("[data-chat]");if(!b||!window.LiveAgent)return;const c=C.find(x=>x.id===b.dataset.chat);
   try{LiveAgent.clearAllUserDetails&&LiveAgent.clearAllUserDetails();LiveAgent.addTicketField&&LiveAgent.addTicketField("car",msg(c));}catch(_){}
@@ -200,22 +212,22 @@ function render(){
     <div class="pic">${pic(c,true)}${c.status?`<span class="tag">${esc(c.status)}</span>`:""}</div>
     <div class="body"><h3>${esc(c.name)}</h3><div class="spec">${esc(c.color)} · ${esc(c.body)}${c.trans?" · "+esc(c.trans):""} · ${km(c)}</div>
     <div class="price">${peso(c.price)}</div>
-    <div class="dp"><span>30% down</span><b>${peso(Math.round(c.price*.3))}</b></div></div></button>`).join("")
+    ${(()=>{const K=pkg(c),d=K.cols[0];return K.real?`<div class="dp"><span>${d.label}</span><b>${peso(amort(K.lender,d.fin,K.lender.terms[0]))}/mo · ${K.lender.terms[0]} mos</b></div>`:`<div class="dp"><span>${d.label}</span><b>${peso(d.down)}</b></div>`})()}</div></button>`).join("")
     :`<div class="empty">No cars match. Try another body type or price range.</div>`;
 }
 function open(id){
   const c=C.find(x=>x.id===id);if(!c)return close();
-  const D=DOWNS.map(p=>({p,down:Math.round(c.price*p),fin:c.price-Math.round(c.price*p)}));
+  const K=pkg(c),D=K.cols,showMo=K.real||SHOW_MONTHLY,terms=K.real?K.lender.terms:MOCK.terms,mo=(f,n)=>K.real?amort(K.lender,f,n):monthly(f,n);
   $("panel").innerHTML=`<div class="ph"><div class="pic">${pic(c,false)}${c.status?`<span class="tag">${esc(c.status)}</span>`:""}</div>
   <div class="info"><button class="x" id="x" aria-label="Close">×</button><h2 id="dt">${esc(c.name)}</h2>
   <div class="price">${peso(c.price)} <span class="spec" style="font-family:Inter;font-weight:500">cash price</span></div>
   <dl><dt>Color</dt><dd>${esc(c.color)}</dd><dt>Body type</dt><dd>${esc(c.body)}</dd><dt>Transmission</dt><dd>${esc(c.trans||"Ask us")}</dd>
   <dt>Mileage</dt><dd>${c.km==null?"Ask us":km(c)}</dd><dt>Ref no.</dt><dd>${c.id}</dd></dl></div></div>
-  <div class="pkg"><h3>Unit package${SHOW_MONTHLY?'<span class="mock">Sample computation</span>':''}</h3>
-  <p class="note">${SHOW_MONTHLY?"Sample figures for illustration only, not a loan offer. Final terms depend on financing approval.":"Pick a down payment. Message us for monthly terms — final terms depend on financing approval."}</p>
-  <div class="scroll"><table><thead><tr><th>Down payment</th>${D.map(d=>`<th>${d.p*100}% down<small>${peso(d.down)}</small></th>`).join("")}</tr></thead><tbody>
+  <div class="pkg"><h3>Unit package${showMo?'<span class="mock">Sample computation</span>':''}</h3>
+  <p class="note">${showMo?"Estimated monthly amortization through our financing partner. Subject to credit approval; final amounts may change.":"Pick a down payment. Message us for monthly terms — final terms depend on financing approval."}</p>
+  <div class="scroll"><table><thead><tr><th>Down payment</th>${D.map(d=>`<th>${d.label}<small>${peso(d.down)}</small></th>`).join("")}</tr></thead><tbody>
   <tr class="sub"><td>Amount financed</td>${D.map(d=>`<td>${peso(d.fin)}</td>`).join("")}</tr>
-  ${(SHOW_MONTHLY?MOCK.terms:[]).map(n=>`<tr class="${n===36?"k":""}"><td>${n} months</td>${D.map(d=>`<td>${peso(monthly(d.fin,n))}<span class="mo">/mo</span></td>`).join("")}</tr>`).join("")}
+  ${(showMo?terms:[]).map(n=>`<tr class="${n===terms[0]?"k":""}"><td>${n} months</td>${D.map(d=>`<td>${peso(mo(d.fin,n))}<span class="mo">/mo</span></td>`).join("")}</tr>`).join("")}
   </tbody></table></div></div>
   <div class="acts">${LA_BUTTON?`<button class="call" data-chat="${c.id}">Chat with an agent</button>`:""}${MESSENGER?`<a class="${LA_BUTTON?"ghost":"call"}" href="${MESSENGER}?text=${encodeURIComponent(msg(c))}" target="_blank" rel="noopener">Message us on Messenger</a>`:""}<a class="${LA_BUTTON||MESSENGER?"ghost":"call"}" href="tel:09685993215">Call 0968 599 3215</a></div><p class="note" style="padding:0 24px 20px;margin:0">Mention ref ${c.id} so our agent knows which car you mean.</p>`;
   $("sheet").classList.add("on");document.body.style.overflow="hidden";$("x").focus();
