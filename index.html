@@ -165,9 +165,81 @@ dialog.cd::backdrop{background:rgba(2,18,45,.6)}
 .fine{font-size:14px;color:#a9b5c8;margin-top:18px;max-width:70ch}
 
 /* promise */
-.promise{display:grid;grid-template-columns:1fr 1fr;gap:clamp(32px,6vw,96px);align-items:center}
-.promise .shot{border-radius:24px;overflow:hidden;aspect-ratio:4/3;background:#eef0f3}
-.promise .shot img{width:100%;height:100%;object-fit:cover}
+/* warranty: scroll-driven parts & coverage */
+.wsec{background:var(--navy);color:var(--cream);padding:clamp(72px,10vw,128px) 0 clamp(56px,8vw,96px);position:relative;overflow:clip}
+.wsec .lede{color:#c9d2e0}
+.wintro h2 em{font-style:normal;color:var(--gold-hi)}
+.wbadges{list-style:none;padding:0;margin:0 0 20px;display:flex;flex-wrap:wrap;gap:8px}
+.wbadges li{border:1px solid rgba(252,250,241,.22);border-radius:999px;padding:6px 14px;font-size:14px;font-weight:600;color:#dfe5ee}
+.wbadges li:nth-child(2){border-color:var(--gold-hi);color:var(--gold-hi)}
+.wstage{max-width:var(--max);margin:40px auto 0;padding:0 var(--pad);display:grid;grid-template-columns:1.05fr .95fr;gap:clamp(24px,4vw,64px);align-items:center}
+.wviz{perspective:1400px;display:grid;place-items:center;min-height:0;position:sticky;top:96px;align-self:start;height:calc(100svh - 120px)}
+.wviz .wcard{height:min(100%,820px);width:auto;max-width:100%}
+.wbreathe{height:100%}
+.wbreathe{width:100%;display:grid;place-items:center;will-change:transform}
+.wcard{position:relative;width:min(100%,460px);aspect-ratio:400/820;transform-style:preserve-3d;transform:rotateX(26deg) rotateZ(-9deg)}
+.wplate{position:absolute;inset:-6% -14%;border-radius:40px;transform:translateZ(-60px);
+  background:radial-gradient(closest-side,rgba(224,169,26,.16),transparent 70%),repeating-linear-gradient(0deg,rgba(252,250,241,.05) 0 1px,transparent 1px 28px),repeating-linear-gradient(90deg,rgba(252,250,241,.05) 0 1px,transparent 1px 28px);
+  -webkit-mask:radial-gradient(closest-side,#000 55%,transparent);mask:radial-gradient(closest-side,#000 55%,transparent)}
+.wsvg{position:absolute;inset:-4%;width:108%;height:108%;overflow:hidden;transform:translateZ(0);-webkit-mask:radial-gradient(ellipse 58% 52% at 50% 50%,#000 62%,transparent 100%);mask:radial-gradient(ellipse 58% 52% at 50% 50%,#000 62%,transparent 100%)}
+.wsvg *{vector-effect:non-scaling-stroke}
+.wstruct{fill:none;stroke:rgba(252,250,241,.42);stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
+.wbase{fill:none;stroke:rgba(252,250,241,.6);stroke-width:1.5;stroke-linecap:round;stroke-linejoin:round}
+.wlit{fill:none;stroke:var(--gold-hi);stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round}
+.wl{opacity:0}
+#whl{fill:url(#whlg);stroke:var(--gold-hi);stroke-width:1.4;stroke-dasharray:5 6;opacity:.9}
+.wpin rect{fill:#0a3a7a;stroke:rgba(252,250,241,.55);stroke-width:1.2}
+.wpin text{fill:var(--cream);font:700 12px Inter,sans-serif;text-anchor:middle}
+.wpin.on rect{fill:var(--gold-hi);stroke:var(--gold-hi)}.wpin.on text{fill:var(--navy)}
+.wtext{position:relative}
+.wsteps{display:grid;gap:44px}
+.wstep h3{font-size:clamp(28px,3.4vw,44px);line-height:1.05;margin:6px 0 10px}
+.wnum{margin:0;color:#9fb0c8;font-size:14px;letter-spacing:.08em}.wnum b{color:var(--gold-hi)}
+.wdesc{margin:0;color:#c9d2e0;max-width:46ch}
+.wcount{margin:16px 0 10px;font-size:15px;color:#c9d2e0}.wcount b{font:800 22px "Plus Jakarta Sans",sans-serif;color:var(--cream);margin-right:4px}
+.wchips{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:8px}
+.wchips li{background:rgba(252,250,241,.08);border:1px solid rgba(252,250,241,.14);border-radius:10px;padding:6px 11px;font-size:14px;line-height:1.3}
+.wmore{margin:10px 0 0;font-size:14px;color:#9fb0c8}
+.wdots{display:none}
+.wfoot{margin-top:40px}
+.wall{border-top:1px solid rgba(252,250,241,.16);border-bottom:1px solid rgba(252,250,241,.16)}
+.wall summary{cursor:pointer;padding:18px 0;font-weight:700;list-style-position:inside}
+.wall summary::marker{color:var(--gold-hi)}
+.wallgrid{columns:4 220px;column-gap:32px;padding:6px 0 24px}
+.wallgrid div{break-inside:avoid;margin-bottom:22px}
+.wallgrid h4{margin:0 0 6px;font:700 16px "Plus Jakarta Sans",sans-serif;color:var(--gold-hi)}.wallgrid h4 small{color:#9fb0c8;font:600 13px Inter,sans-serif;margin-left:4px}
+.wallgrid ul{margin:0;padding:0;list-style:none;font-size:14px;color:#c9d2e0;line-height:1.7}
+.wfine{color:#9fb0c8;font-size:14px;max-width:80ch;margin:20px 0 0}
+.wfine .tlink{color:var(--cream)}
+/* pinned mode (JS + GSAP + motion allowed) */
+.w-on .wstage{height:100svh;margin-top:0;padding-top:72px;padding-bottom:24px;box-sizing:border-box}
+.w-on .wviz{height:100%;position:static;align-self:auto}
+.w-on .wbreathe{height:100%}
+.w-on .wcard{height:min(100%,820px);width:auto;max-width:100%}
+.w-on .wsteps{display:block;position:relative;min-height:440px}
+.w-on .wstep{position:absolute;inset:0 0 auto;visibility:hidden}
+.w-on .wstep[data-i="0"]{visibility:visible}
+.w-on .wdots{display:flex;gap:8px;list-style:none;padding:0;margin:0;position:absolute;left:0;bottom:-12px}
+.wdots button{width:28px;height:28px;border:0;background:none;padding:0;cursor:pointer;display:grid;place-items:center}
+.wdots button::before{content:"";width:8px;height:8px;border-radius:50%;background:rgba(252,250,241,.3);transition:transform .3s,background .3s}
+.wdots button.on::before{background:var(--gold-hi);transform:scale(1.5)}
+@media (max-width:760px){
+  .wstage{grid-template-columns:1fr}
+  .wviz{position:static;height:auto}
+  .wviz .wcard{height:auto;width:min(76%,300px)}
+  .w-on .wstage{grid-template-rows:minmax(0,1fr) auto;gap:12px;padding-top:76px;padding-bottom:calc(86px + env(safe-area-inset-bottom))}
+  .w-on .wcard{height:100%}
+  .w-on .wsteps{min-height:228px}
+  .w-on .wstep h3{font-size:26px;margin:2px 0 4px}
+  .w-on .wdesc{font-size:14.5px;line-height:1.45}
+  .w-on .wcount{margin:8px 0 6px}
+  .w-on .wchips li:nth-child(n+5){display:none}
+  .w-on .wchips li{font-size:13px;padding:4px 9px}
+  .w-on .wchips{max-height:64px;overflow:hidden}
+  .w-on .wmore{display:none}
+  .w-on .wdots{bottom:auto;top:0;right:0;left:auto}
+  .w-on .wdots button{width:18px}
+}
 .plist{list-style:none;padding:0;margin:32px 0 0}
 .plist li{display:grid;grid-template-columns:40px 1fr;gap:16px;align-items:center;padding:22px 0;border-top:1px solid var(--line)}
 .plist li:last-child{border-bottom:1px solid var(--line)}
@@ -223,7 +295,6 @@ footer a{color:var(--cream)}
   .pick label,.pick select{grid-column:1}
   .pick .chosen{grid-column:2;grid-row:1/span 3;margin:0}
   .pick .cp{grid-column:1}
-  .promise{grid-template-columns:1fr}
   .grid{grid-template-columns:repeat(auto-fill,minmax(220px,1fr))}
   .bands{grid-template-columns:1fr;border-top:0}
   .band,.band+.band{padding:24px 0 6px;border-left:0;border-top:2px solid var(--ink)}
@@ -378,28 +449,58 @@ footer a{color:var(--cream)}
   </div>
 </section>
 
-<!-- 5. Promise -->
-<section class="sec" aria-labelledby="h-promise">
-  <div class="wrap promise">
-    <div class="shot"><img src="photos/7942.jpg" alt="Black 2023 Toyota Veloz V in the Carmax photo studio" loading="lazy" width="1000" height="750"></div>
-    <div>
-      <h2 id="h-promise">What comes with every car</h2>
-      <ul class="plist">
-        <li>
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.8-3.8a6 6 0 0 1-7.9 7.9l-6.9 6.9a2.1 2.1 0 0 1-3-3l6.9-6.9a6 6 0 0 1 7.9-7.9z"/></svg>
-          <div><h3>Professionally reconditioned</h3></div>
-        </li>
-        <li>
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="m9 12 2 2 4-4"/></svg>
-          <div><h3>1-year warranty</h3></div>
-        </li>
-        <li>
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M2 12h20M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg>
-          <div><h3>Nationwide coverage</h3></div>
-        </li>
-      </ul>
-      <p class="lede" style="margin-top:22px">Ask us what the warranty covers for the car you like. <a class="tlink" href="tel:09685993215">0968 599 3215</a></p>
-    </div>
+<!-- 5. Warranty: scroll-driven parts & coverage (from the warranty booklet, page 15) -->
+<section class="wsec" id="warranty" aria-labelledby="h-promise">
+  <div class="wrap wintro">
+    <ul class="wbadges"><li>Professionally reconditioned</li><li>1-year warranty</li><li>Nationwide coverage</li></ul>
+    <h2 id="h-promise">Your warranty, <em>part by part</em></h2>
+    <p class="lede">Every car comes with a 1-year warranty covering 214 parts in 8 groups. Scroll to see what's protected.</p>
+  </div>
+  <div class="wstage" id="wstage">
+    <div class="wviz" aria-hidden="false"><div class="wbreathe"><div class="wcard"><div class="wplate"></div><svg class="wsvg" viewBox="0 0 400 820" role="img" aria-label="Diagram of a car seen from above, showing the eight groups of parts the warranty covers">
+<defs><filter id="wglow" x="-30%" y="-30%" width="160%" height="160%"><feGaussianBlur stdDeviation="3.2" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
+<radialGradient id="whlg" cx="50%" cy="50%" r="60%"><stop offset="0" stop-color="#e0a91a" stop-opacity=".22"/><stop offset="1" stop-color="#e0a91a" stop-opacity="0"/></radialGradient></defs>
+<g id="wcam"><g class="wstruct"><path d="M200 18C268 18 318 34 332 92L344 230C350 330 350 520 346 620L338 728C332 780 290 800 200 800C110 800 68 780 62 728L54 620C50 520 50 330 56 230L68 92C82 34 132 18 200 18Z"/>
+<path d="M118 64Q200 46 282 64"/><path d="M96 262Q200 226 304 262L292 330Q200 312 108 330Z"/>
+<path d="M108 330Q200 312 292 330L296 600Q200 616 104 600Z" stroke-dasharray="6 8"/>
+<path d="M104 600Q200 616 296 600L282 670Q200 690 118 670Z"/><path d="M118 706Q200 722 282 706"/>
+<rect x="120" y="356" width="64" height="84" rx="16"/><rect x="216" y="356" width="64" height="84" rx="16"/>
+<rect x="114" y="498" width="172" height="74" rx="18"/>
+<rect x="34" y="150" width="34" height="92" rx="11"/><rect x="332" y="150" width="34" height="92" rx="11"/>
+<rect x="34" y="566" width="34" height="92" rx="11"/><rect x="332" y="566" width="34" height="92" rx="11"/></g><g class="wbase"><g class="wp" data-k="engine"><rect x="130" y="80" width="140" height="108" rx="10"/><circle cx="162" cy="134" r="10"/><circle cx="188" cy="134" r="10"/><circle cx="214" cy="134" r="10"/><circle cx="240" cy="134" r="10"/>
+<path d="M138 102H262M138 166H262"/><rect x="110" y="40" width="180" height="14" rx="4"/><circle cx="116" cy="150" r="11"/><circle cx="276" cy="176" r="9"/><path d="M200 188V200"/></g><g class="wp" data-k="trans"><path d="M166 198H234L242 250H158Z"/><circle cx="200" cy="214" r="9"/><path d="M166 216H82M234 216H318"/><circle cx="80" cy="216" r="6"/><circle cx="320" cy="216" r="6"/>
+<path d="M200 252V596" stroke-dasharray="10 7"/><circle cx="200" cy="430" r="7"/><circle cx="200" cy="612" r="15"/><path d="M185 612H82M215 612H318"/></g><g class="wp" data-k="ac"><rect x="116" y="26" width="168" height="10" rx="3"/><circle cx="286" cy="120" r="13"/><path d="M286 133Q304 230 252 298"/><path d="M148 34Q120 120 150 298"/>
+<rect x="140" y="296" width="120" height="22" rx="7"/><circle cx="270" cy="307" r="10"/><path d="M118 346h20M262 346h20M190 346h20"/></g><g class="wp" data-k="axle"><circle cx="78" cy="196" r="10"/><circle cx="322" cy="196" r="10"/><path d="M88 236L150 222M312 236L250 222"/><path d="M94 252Q200 274 306 252"/>
+<path d="M72 612H328"/><path d="M92 594l16 6-16 6 16 6-16 6 16 6M292 594l16 6-16 6 16 6-16 6 16 6"/><circle cx="51" cy="196" r="7"/><circle cx="349" cy="196" r="7"/><circle cx="51" cy="612" r="7"/><circle cx="349" cy="612" r="7"/></g><g class="wp" data-k="brake"><rect x="40" y="168" width="22" height="56" rx="6"/><rect x="338" y="168" width="22" height="56" rx="6"/><rect x="40" y="584" width="22" height="56" rx="6"/><rect x="338" y="584" width="22" height="56" rx="6"/>
+<rect x="62" y="182" width="9" height="28" rx="3"/><rect x="329" y="182" width="9" height="28" rx="3"/><rect x="62" y="598" width="9" height="28" rx="3"/><rect x="329" y="598" width="9" height="28" rx="3"/>
+<circle cx="136" cy="244" r="14"/><rect x="150" y="238" width="24" height="12" rx="3"/><rect x="252" y="232" width="26" height="18" rx="4"/><path d="M128 256Q86 320 66 584M272 250Q314 320 334 584" stroke-dasharray="4 6"/></g><g class="wp" data-k="steer"><path d="M84 232H316" stroke-width="5"/><rect x="104" y="226" width="16" height="12" rx="3"/><rect x="280" y="226" width="16" height="12" rx="3"/><circle cx="84" cy="232" r="6"/><circle cx="316" cy="232" r="6"/>
+<path d="M176 238L156 362"/><ellipse cx="152" cy="372" rx="36" ry="11"/><circle cx="152" cy="372" r="5"/></g><g class="wp" data-k="hybrid"><rect x="124" y="454" width="152" height="96" rx="10"/><path d="M162 454V550M200 454V550M238 454V550M124 502H276"/><rect x="226" y="112" width="44" height="30" rx="5"/>
+<path d="M248 142Q312 300 262 454" stroke-dasharray="8 6"/><circle cx="168" cy="210" r="12"/></g><g class="wp" data-k="elec"><path d="M78 74Q96 44 134 36M322 74Q304 44 266 36"/><path d="M56 296L28 286L32 318L56 314ZM344 296L372 286L368 318L344 314Z"/><path d="M70 748Q92 784 134 794M330 748Q308 784 266 794"/>
+<path d="M112 62Q84 300 102 520Q112 700 140 760M288 62Q316 300 298 520Q288 700 260 760" stroke-dasharray="3 7"/><circle cx="72" cy="408" r="9"/><circle cx="328" cy="408" r="9"/><rect x="286" y="292" width="22" height="16" rx="3"/><path d="M200 628v-14"/></g></g>
+<rect id="whl" x="96" y="14" width="208" height="216" rx="22"/>
+<g class="wlit" filter="url(#wglow)"><g class="wl" data-k="engine"><rect x="130" y="80" width="140" height="108" rx="10"/><circle cx="162" cy="134" r="10"/><circle cx="188" cy="134" r="10"/><circle cx="214" cy="134" r="10"/><circle cx="240" cy="134" r="10"/>
+<path d="M138 102H262M138 166H262"/><rect x="110" y="40" width="180" height="14" rx="4"/><circle cx="116" cy="150" r="11"/><circle cx="276" cy="176" r="9"/><path d="M200 188V200"/></g><g class="wl" data-k="trans"><path d="M166 198H234L242 250H158Z"/><circle cx="200" cy="214" r="9"/><path d="M166 216H82M234 216H318"/><circle cx="80" cy="216" r="6"/><circle cx="320" cy="216" r="6"/>
+<path d="M200 252V596" stroke-dasharray="10 7"/><circle cx="200" cy="430" r="7"/><circle cx="200" cy="612" r="15"/><path d="M185 612H82M215 612H318"/></g><g class="wl" data-k="ac"><rect x="116" y="26" width="168" height="10" rx="3"/><circle cx="286" cy="120" r="13"/><path d="M286 133Q304 230 252 298"/><path d="M148 34Q120 120 150 298"/>
+<rect x="140" y="296" width="120" height="22" rx="7"/><circle cx="270" cy="307" r="10"/><path d="M118 346h20M262 346h20M190 346h20"/></g><g class="wl" data-k="axle"><circle cx="78" cy="196" r="10"/><circle cx="322" cy="196" r="10"/><path d="M88 236L150 222M312 236L250 222"/><path d="M94 252Q200 274 306 252"/>
+<path d="M72 612H328"/><path d="M92 594l16 6-16 6 16 6-16 6 16 6M292 594l16 6-16 6 16 6-16 6 16 6"/><circle cx="51" cy="196" r="7"/><circle cx="349" cy="196" r="7"/><circle cx="51" cy="612" r="7"/><circle cx="349" cy="612" r="7"/></g><g class="wl" data-k="brake"><rect x="40" y="168" width="22" height="56" rx="6"/><rect x="338" y="168" width="22" height="56" rx="6"/><rect x="40" y="584" width="22" height="56" rx="6"/><rect x="338" y="584" width="22" height="56" rx="6"/>
+<rect x="62" y="182" width="9" height="28" rx="3"/><rect x="329" y="182" width="9" height="28" rx="3"/><rect x="62" y="598" width="9" height="28" rx="3"/><rect x="329" y="598" width="9" height="28" rx="3"/>
+<circle cx="136" cy="244" r="14"/><rect x="150" y="238" width="24" height="12" rx="3"/><rect x="252" y="232" width="26" height="18" rx="4"/><path d="M128 256Q86 320 66 584M272 250Q314 320 334 584" stroke-dasharray="4 6"/></g><g class="wl" data-k="steer"><path d="M84 232H316" stroke-width="5"/><rect x="104" y="226" width="16" height="12" rx="3"/><rect x="280" y="226" width="16" height="12" rx="3"/><circle cx="84" cy="232" r="6"/><circle cx="316" cy="232" r="6"/>
+<path d="M176 238L156 362"/><ellipse cx="152" cy="372" rx="36" ry="11"/><circle cx="152" cy="372" r="5"/></g><g class="wl" data-k="hybrid"><rect x="124" y="454" width="152" height="96" rx="10"/><path d="M162 454V550M200 454V550M238 454V550M124 502H276"/><rect x="226" y="112" width="44" height="30" rx="5"/>
+<path d="M248 142Q312 300 262 454" stroke-dasharray="8 6"/><circle cx="168" cy="210" r="12"/></g><g class="wl" data-k="elec"><path d="M78 74Q96 44 134 36M322 74Q304 44 266 36"/><path d="M56 296L28 286L32 318L56 314ZM344 296L372 286L368 318L344 314Z"/><path d="M70 748Q92 784 134 794M330 748Q308 784 266 794"/>
+<path d="M112 62Q84 300 102 520Q112 700 140 760M288 62Q316 300 298 520Q288 700 260 760" stroke-dasharray="3 7"/><circle cx="72" cy="408" r="9"/><circle cx="328" cy="408" r="9"/><rect x="286" y="292" width="22" height="16" rx="3"/><path d="M200 628v-14"/></g></g><g class="wpins"><g class="wpin" data-i="0" transform="translate(200 120)"><rect x="-11" y="-11" width="22" height="22" rx="5"/><text y="5">1</text></g><g class="wpin" data-i="1" transform="translate(200 236)"><rect x="-11" y="-11" width="22" height="22" rx="5"/><text y="5">2</text></g><g class="wpin" data-i="2" transform="translate(200 318)"><rect x="-11" y="-11" width="22" height="22" rx="5"/><text y="5">3</text></g><g class="wpin" data-i="3" transform="translate(300 612)"><rect x="-11" y="-11" width="22" height="22" rx="5"/><text y="5">4</text></g><g class="wpin" data-i="4" transform="translate(51 196)"><rect x="-11" y="-11" width="22" height="22" rx="5"/><text y="5">5</text></g><g class="wpin" data-i="5" transform="translate(152 372)"><rect x="-11" y="-11" width="22" height="22" rx="5"/><text y="5">6</text></g><g class="wpin" data-i="6" transform="translate(200 500)"><rect x="-11" y="-11" width="22" height="22" rx="5"/><text y="5">7</text></g><g class="wpin" data-i="7" transform="translate(38 300)"><rect x="-11" y="-11" width="22" height="22" rx="5"/><text y="5">8</text></g></g></g></svg></div></div></div>
+    <div class="wtext"><div class="wsteps"><article class="wstep" data-i="0"><p class="wnum"><b>01</b> / 08</p><h3>Engine</h3><p class="wdesc">The block, head and valves, plus cooling, fuel, ignition and exhaust, and the sensors that run them.</p>
+<p class="wcount"><b>72</b> parts covered</p><ul class="wchips"><li>Engine assembly</li><li>Engine mount</li><li>Crankshaft</li><li>Crankshaft metal</li><li>Cylinder block</li><li>Cylinder head</li><li>Cylinder head gasket</li><li>Cylinder head cover</li></ul><p class="wmore">and 64 more</p></article><article class="wstep" data-i="1"><p class="wnum"><b>02</b> / 08</p><h3>Transmission</h3><p class="wdesc">Automatic, CVT and manual gearboxes, and everything that carries power to the wheels.</p>
+<p class="wcount"><b>28</b> parts covered</p><ul class="wchips"><li>A/T assembly</li><li>A/T oil pump</li><li>A/T clutch</li><li>A/T solenoid</li><li>A/T valve body</li><li>A/T mount</li><li>CVT assembly</li><li>Torque converter</li></ul><p class="wmore">and 20 more</p></article><article class="wstep" data-i="2"><p class="wnum"><b>03</b> / 08</p><h3>Air conditioning</h3><p class="wdesc">From the compressor and condenser up front to the blower and controls on your dashboard.</p>
+<p class="wcount"><b>18</b> parts covered</p><ul class="wchips"><li>O-ring</li><li>Air conditioning expansion valve</li><li>Air conditioning evaporator</li><li>Air conditioning condenser</li><li>Air conditioning control panel</li><li>Air conditioner control unit</li><li>Air conditioning compressor assembly</li><li>Air conditioning pipe</li></ul><p class="wmore">and 10 more</p></article><article class="wstep" data-i="3"><p class="wnum"><b>04</b> / 08</p><h3>Axle and suspension</h3><p class="wdesc">Springs, arms, bushings, stabilizers and hubs: the parts that keep the ride steady.</p>
+<p class="wcount"><b>14</b> parts covered</p><ul class="wchips"><li>Coil spring</li><li>Suspension arm</li><li>Suspension arm bush</li><li>Suspension support</li><li>Suspension support bearing</li><li>Suspension rod</li><li>Stabilizer assembly</li><li>Stabilizer bush</li></ul><p class="wmore">and 6 more</p></article><article class="wstep" data-i="4"><p class="wnum"><b>05</b> / 08</p><h3>Brakes</h3><p class="wdesc">Calipers, cylinders, the booster and ABS, at every wheel.</p>
+<p class="wcount"><b>10</b> parts covered</p><ul class="wchips"><li>Brake caliper assembly</li><li>Brake caliper piston</li><li>Brake piston seal</li><li>Brake booster</li><li>Brake wheel cylinder</li><li>Brake hose tube</li><li>Brake master cylinder</li><li>Brake master cylinder cup kit</li></ul><p class="wmore">and 2 more</p></article><article class="wstep" data-i="5"><p class="wnum"><b>06</b> / 08</p><h3>Steering</h3><p class="wdesc">Power steering pump or motor, the gearbox and rack, and the column up to your hands.</p>
+<p class="wcount"><b>17</b> parts covered</p><ul class="wchips"><li>P/S pump</li><li>P/S pump gasket kit</li><li>P/S motor</li><li>Intermediate shaft</li><li>Steering gearbox assembly</li><li>Steering gearbox gasket kit</li><li>Steering column assembly</li><li>Steering shaft</li></ul><p class="wmore">and 9 more</p></article><article class="wstep" data-i="6"><p class="wnum"><b>07</b> / 08</p><h3>Hybrid system</h3><p class="wdesc">For hybrids: the inverter, converter, drive motor, battery case and their control units.</p>
+<p class="wcount"><b>15</b> parts covered</p><ul class="wchips"><li>Inverter</li><li>Input damper</li><li>Water hose</li><li>Water pump</li><li>Converter</li><li>Circuit breaker sensor</li><li>Starter generator</li><li>Other seals</li></ul><p class="wmore">and 7 more</p></article><article class="wstep" data-i="7"><p class="wnum"><b>08</b> / 08</p><h3>Electrical equipment</h3><p class="wdesc">Mirrors, locks, power windows, lights, wipers, audio and navigation, and the control units behind them.</p>
+<p class="wcount"><b>40</b> parts covered</p><ul class="wchips"><li>Door mirror assembly</li><li>Door mirror control unit</li><li>Door mirror switch</li><li>Opening and closing part door mirror actuator</li><li>Mirror surface portion door mirror actuator</li><li>Keyless receiver</li><li>Sliding door motor</li><li>Door control unit</li></ul><p class="wmore">and 32 more</p></article></div><ol class="wdots" aria-label="Coverage groups"><li><button type="button" data-i="0" aria-label="Engine"></button></li><li><button type="button" data-i="1" aria-label="Transmission"></button></li><li><button type="button" data-i="2" aria-label="Air conditioning"></button></li><li><button type="button" data-i="3" aria-label="Axle and suspension"></button></li><li><button type="button" data-i="4" aria-label="Brakes"></button></li><li><button type="button" data-i="5" aria-label="Steering"></button></li><li><button type="button" data-i="6" aria-label="Hybrid system"></button></li><li><button type="button" data-i="7" aria-label="Electrical equipment"></button></li></ol></div>
+  </div>
+  <div class="wrap wfoot">
+    <details class="wall"><summary>See all 214 covered parts</summary><div class="wallgrid"><div><h4>Engine <small>72</small></h4><ul><li>Engine assembly</li><li>Engine mount</li><li>Crankshaft</li><li>Crankshaft metal</li><li>Cylinder block</li><li>Cylinder head</li><li>Cylinder head gasket</li><li>Cylinder head cover</li><li>Piston ring</li><li>Each part bracket</li><li>Camshaft</li><li>Camshaft bearings</li><li>Valve guide</li><li>Valve stem seal</li><li>Valve spring</li><li>Valve retainer</li><li>Valve lifter (tappet)</li><li>Valve rocker arm</li><li>Valve rocker shaft</li><li>Push rod</li><li>Lash adjuster</li><li>Intake and exhaust valves</li><li>Oil pressure switch</li><li>Oil pump</li><li>Water pump</li><li>Thermostat</li><li>Radiator assembly</li><li>Radiator cap</li><li>Radiator hose</li><li>Radiator mount rubber</li><li>Radiator reservoir tank</li><li>Cooling fan</li><li>Cooling fan coupling</li><li>Cooling fan shroud</li><li>Cooling fan motor</li><li>Ignition coil</li><li>Ignition coil switch</li><li>Ignition switch</li><li>Alternator assembly</li><li>Starter motor assembly</li><li>High-tension cord</li><li>Common rail</li><li>Diesel injection nozzle</li><li>Fuel injector</li><li>Fuel sender gauge</li><li>Fuel pump assembly</li><li>Intake manifold</li><li>Exhaust pipe</li><li>Exhaust manifold</li><li>Throttle body</li><li>Muffler</li><li>Supercharger</li><li>Turbocharger assembly</li><li>Turbo housing</li><li>Turbo bearing</li><li>Catalytic converter</li><li>Secondary air supply system</li><li>O2 sensor</li><li>Accelerator position sensor</li><li>Engine ECU</li><li>Oil level sensor</li><li>Cam angle sensor</li><li>Crank angle sensor</li><li>Throttle position sensor</li><li>Knock sensor</li><li>Vacuum sensor</li><li>Intake air temperature sensor</li><li>Air-fuel ratio sensor</li><li>Water temperature sensor</li><li>Exhaust temperature sensor</li><li>Hydraulic pressure sensor</li><li>Oil temperature sensor</li></ul></div><div><h4>Transmission <small>28</small></h4><ul><li>A/T assembly</li><li>A/T oil pump</li><li>A/T clutch</li><li>A/T solenoid</li><li>A/T valve body</li><li>A/T mount</li><li>CVT assembly</li><li>Torque converter</li><li>M/T assembly</li><li>M/T mount</li><li>Synchronizer mechanism</li><li>Transmission gear</li><li>High-pressure pump</li><li>Electromagnetic clutch</li><li>Differential various parts gear</li><li>Transfer assembly</li><li>Viscous coupling assembly</li><li>A/T control unit</li><li>CVT control unit</li><li>Hydraulic pressure sensor</li><li>Oil temperature sensor</li><li>Driveshaft assembly</li><li>Driveshaft boots</li><li>Propeller shaft</li><li>Propeller shaft center bearing</li><li>Outboard shaft</li><li>Inboard shaft</li><li>Universal joint</li></ul></div><div><h4>Air conditioning <small>18</small></h4><ul><li>O-ring</li><li>Air conditioning expansion valve</li><li>Air conditioning evaporator</li><li>Air conditioning condenser</li><li>Air conditioning control panel</li><li>Air conditioner control unit</li><li>Air conditioning compressor assembly</li><li>Air conditioning pipe</li><li>Air conditioning monitor</li><li>Air conditioning receiver</li><li>Air conditioning pressure switch</li><li>Air conditioning temperature switch</li><li>Flap motor</li><li>Blower switch</li><li>Blower fan motor</li><li>Magnet clutch</li><li>Outside air temperature sensor</li><li>Inside air temperature sensor</li></ul></div><div><h4>Axle and suspension <small>14</small></h4><ul><li>Coil spring</li><li>Suspension arm</li><li>Suspension arm bush</li><li>Suspension support</li><li>Suspension support bearing</li><li>Suspension rod</li><li>Stabilizer assembly</li><li>Stabilizer bush</li><li>Stabilizer link</li><li>Ball joint</li><li>Lateral rod</li><li>Knuckle</li><li>Wheel hub</li><li>Wheel hub bearings</li></ul></div><div><h4>Brakes <small>10</small></h4><ul><li>Brake caliper assembly</li><li>Brake caliper piston</li><li>Brake piston seal</li><li>Brake booster</li><li>Brake wheel cylinder</li><li>Brake hose tube</li><li>Brake master cylinder</li><li>Brake master cylinder cup kit</li><li>ABS actuator</li><li>ABS control unit</li></ul></div><div><h4>Steering <small>17</small></h4><ul><li>P/S pump</li><li>P/S pump gasket kit</li><li>P/S motor</li><li>Intermediate shaft</li><li>Steering gearbox assembly</li><li>Steering gearbox gasket kit</li><li>Steering column assembly</li><li>Steering shaft</li><li>Steering knuckle</li><li>Tie rod</li><li>Tie rod end</li><li>Pressure switch</li><li>Rack boots</li><li>Electric P/S gearbox</li><li>Steering control unit</li><li>Steering torque sensor</li><li>Steering angle sensor</li></ul></div><div><h4>Hybrid system <small>15</small></h4><ul><li>Inverter</li><li>Input damper</li><li>Water hose</li><li>Water pump</li><li>Converter</li><li>Circuit breaker sensor</li><li>Starter generator</li><li>Other seals</li><li>Transaxle assembly</li><li>Transaxle oil pan gasket</li><li>Hybrid control unit</li><li>Battery case</li><li>Battery control unit</li><li>Various parts harness</li><li>Drive motor</li></ul></div><div><h4>Electrical equipment <small>40</small></h4><ul><li>Door mirror assembly</li><li>Door mirror control unit</li><li>Door mirror switch</li><li>Opening and closing part door mirror actuator</li><li>Mirror surface portion door mirror actuator</li><li>Keyless receiver</li><li>Sliding door motor</li><li>Door control unit</li><li>Door lock</li><li>Door lock actuator</li><li>Door lock switch</li><li>P/W switch</li><li>P/W master switch</li><li>P/W motor</li><li>P/W regulator</li><li>CD changer</li><li>CD deck (including CD-MD composite)</li><li>CD navigation</li><li>DVD changer</li><li>DVD deck (including CD-MD composite)</li><li>DVD navigation</li><li>HDD navigation</li><li>MD changer</li><li>MD deck</li><li>Audio amplifier</li><li>Cassette deck</li><li>Speaker</li><li>Multi-navigation unit</li><li>Each part antenna</li><li>HID burner</li><li>Combination switch</li><li>Stop lamp switch</li><li>Headlight computer</li><li>Washer motor</li><li>Wiper switch</li><li>Wiper motor</li><li>Wiper relay control unit</li><li>Active body control parts</li><li>Immobilizer control unit</li><li>Corner sensor</li></ul></div></div></details>
+    <p class="wfine">To keep the warranty valid, bring the car to Carmax for its PMS by the 6th month or 10,000 km, whichever comes first, and use it privately (not for TNVS, leasing or logistics). Defects disclosed when the car is released are not covered. Questions? <a class="tlink" href="tel:09685993215">0968 599 3215</a></p>
   </div>
 </section>
 
@@ -635,6 +736,54 @@ fetch(SHEET_CSV,{cache:"no-store"}).then(r=>{if(!r.ok)throw r.status;return r.te
 /* Hero background: Lane Drift. Seed chosen in the explorer. */
 const HERO_ART={seed:4116,lines:1300,speed:1,trail:34,turbulence:0.55,push:170,opacity:0.5,goldShare:0.22,bg:"#03295f",ink:"#fcfaf1",gold:"#e0a91a"};
 try{const hero=document.querySelector(".hero");if(innerWidth<760)HERO_ART.lines=Math.round(HERO_ART.lines*0.55);LaneDrift.create(document.getElementById("heroArt"),HERO_ART,{pointerTarget:hero})}catch(e){console.warn("hero art off:",e)}
+</script>
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/gsap.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/ScrollTrigger.min.js"></script>
+<script>
+/* Warranty: pinned, scrubbed tour of the 8 coverage groups (GSAP ScrollTrigger).
+   Without GSAP, or with reduced motion, the section stays a readable static list. */
+(function(){
+  const sec=document.getElementById("warranty");
+  if(!sec||!window.gsap||!window.ScrollTrigger||matchMedia("(prefers-reduced-motion: reduce)").matches)return;
+  gsap.registerPlugin(ScrollTrigger);
+  const F=[[96, 14, 208, 216], [52, 176, 296, 460], [96, 10, 214, 340], [16, 150, 368, 520], [18, 138, 190, 150], [64, 206, 272, 200], [104, 96, 192, 474], [0, 0, 400, 820]], N=F.length, VW=400, VH=820;
+  const stage=sec.querySelector(".wstage"), cam=sec.querySelector("#wcam"), hl=sec.querySelector("#whl");
+  const steps=[...sec.querySelectorAll(".wstep")], lit=[...sec.querySelectorAll(".wl")], pins=[...sec.querySelectorAll(".wpin")], dots=[...sec.querySelectorAll(".wdots button")];
+  sec.classList.add("w-on");
+  const view=f=>{const s=Math.max(1,Math.min(2.5,Math.min(VW/f[2],VH/f[3])*.9));return{s,x:VW/2-(f[0]+f[2]/2)*s,y:VH/2-(f[1]+f[3]/2)*s}};
+  const c=view(F[0]);
+  const apply=()=>cam.setAttribute("transform",`translate(${c.x.toFixed(2)} ${c.y.toFixed(2)}) scale(${c.s.toFixed(4)})`);apply();
+  const pad=f=>({x:f[0]-6,y:f[1]-6,width:f[2]+12,height:f[3]+12});
+  gsap.set(lit[0],{opacity:1});
+  gsap.set(steps.slice(1),{autoAlpha:0});
+  /* slow breathing: scale and glow, independent of scroll */
+  gsap.to(sec.querySelector(".wbreathe"),{scale:1.035,duration:3.6,ease:"sine.inOut",yoyo:true,repeat:-1});
+  gsap.to(sec.querySelector(".wplate"),{opacity:.55,duration:3.6,ease:"sine.inOut",yoyo:true,repeat:-1});
+  gsap.to(sec.querySelector(".wlit"),{opacity:.75,duration:1.8,ease:"sine.inOut",yoyo:true,repeat:-1});
+  const tilt=[[26,-9],[30,-4],[22,-12],[28,6],[24,-14],[30,-6],[26,8],[20,-9]];
+  const tl=gsap.timeline({defaults:{ease:"power2.inOut"}});
+  for(let i=1;i<N;i++){
+    const v=view(F[i]),t=i-.5;
+    tl.to(c,{...v,duration:1,onUpdate:apply},t)
+      .to(hl,{attr:{...pad(F[i]),rx:i===N-1?40:22},duration:1},t)
+      .to(sec.querySelector(".wcard"),{rotateX:tilt[i][0],rotateZ:tilt[i][1],duration:1},t)
+      .to(lit[i-1],{opacity:i===N-1?1:0,duration:.35},t)
+      .to(lit[i],{opacity:1,duration:.35},t+.15)
+      .to(steps[i-1],{autoAlpha:0,y:-28,duration:.25,ease:"power1.in"},t)
+      .fromTo(steps[i],{autoAlpha:0,y:36},{autoAlpha:1,y:0,duration:.35,ease:"power2.out"},t+.25)
+      .from(steps[i].querySelectorAll(".wchips li"),{autoAlpha:0,y:10,stagger:.02,duration:.2,ease:"power1.out"},t+.2);
+  }
+  /* last group (electrical) pulls back to the whole car: light every group */
+  tl.to(lit,{opacity:1,duration:.4,stagger:.04},N-1.5+.6).to({},{duration:.6});
+  let cur=-1;
+  const mark=i=>{if(i===cur)return;cur=i;pins.forEach((p,j)=>p.classList.toggle("on",j===i));dots.forEach((d,j)=>{d.classList.toggle("on",j===i);d.setAttribute("aria-current",j===i?"step":"false")})};
+  mark(0);
+  const st=ScrollTrigger.create({trigger:stage,start:"top top",end:()=>"+="+Math.round(innerHeight*.75*N),pin:true,scrub:.8,animation:tl,anticipatePin:1,
+    onUpdate:self=>mark(Math.min(N-1,Math.max(0,Math.round(self.progress*tl.duration()-.0001))))});
+  dots.forEach((d,i)=>d.addEventListener("click",()=>{const y=st.start+(st.end-st.start)*(i/tl.duration());scrollTo({top:Math.ceil(y)+2,behavior:"smooth"})}));
+  addEventListener("load",()=>ScrollTrigger.refresh());
+  window.__warranty={st,tl};
+})();
 </script>
 </body>
 </html>
