@@ -116,25 +116,31 @@ img{display:block;max-width:100%}
 .rescount{color:var(--mut);font-size:15px;margin:0 0 18px}
 .empty{grid-column:1/-1;text-align:center;padding:48px 12px;color:var(--mut)}
 button.car{font:inherit;color:inherit;text-align:left;cursor:pointer;padding:0;width:100%}
-/* car details dialog */
-dialog.cd{border:0;padding:0;border-radius:22px;width:min(900px,calc(100% - 24px));max-height:calc(100dvh - 32px);overflow:auto;background:var(--paper);color:var(--ink);box-shadow:0 30px 70px rgba(2,20,50,.35)}
-dialog.cd::backdrop{background:rgba(2,18,45,.6)}
-.cd-top{display:grid;grid-template-columns:1.1fr 1fr}
-.cd-ph{aspect-ratio:4/3;background:#eef0f3;position:relative}
-.cd-ph img,.cd-ph svg{width:100%;height:100%;object-fit:cover;display:block}
-.cd-info{padding:24px 26px;position:relative}
-.cd-info h2{font-size:clamp(24px,3vw,30px);margin-right:48px}
-/* close button rides along while the dialog scrolls */
-.cd-x{position:sticky;top:12px;float:right;margin:12px 12px -58px 0;z-index:2;width:46px;height:46px;border-radius:50%;border:1.5px solid var(--line);background:var(--paper);box-shadow:0 2px 10px rgba(0,0,0,.15);font-size:22px;cursor:pointer;color:var(--ink)}
-.cd-price{font:800 30px/1.2 "Plus Jakarta Sans",sans-serif;margin-top:8px}
-.cd-price small{font:500 15px Inter,sans-serif;color:var(--mut)}
-.cd-info dl{display:grid;grid-template-columns:auto 1fr;gap:6px 18px;margin:16px 0 0;font-size:15px}
-.cd-info dt{color:var(--mut)}.cd-info dd{margin:0;font-weight:600}
-.cd-pkg{padding:22px 26px;background:var(--soft);border-top:1px solid var(--line)}
+/* car details: the card's photo drives into a large centred box whose background is the photo's own studio white */
+dialog.cd{position:fixed;inset:0;width:100%;height:100%;max-width:none;max-height:none;margin:0;padding:0;border:0;background:none;overflow:hidden;display:none;place-items:center;color:var(--ink)}
+dialog.cd[open]{display:grid}
+dialog.cd::backdrop{background:transparent}
+.cdx-dim{position:fixed;inset:0;background:rgba(2,18,45,.58)}
+.cdx-panel{--cbg:#eef0f3;position:relative;width:min(1000px,calc(100% - 48px));max-height:calc(100dvh - 48px);overflow:auto;overscroll-behavior:contain;border-radius:26px;background:var(--cbg);box-shadow:0 40px 90px rgba(2,20,50,.4)}
+.cdx-x{position:sticky;top:14px;float:right;margin:14px 14px -60px 0;z-index:3;width:46px;height:46px;border-radius:50%;border:0;background:rgba(255,255,255,.92);box-shadow:0 2px 12px rgba(2,20,50,.16);font-size:22px;cursor:pointer;color:var(--ink)}
+.cdx-hero{position:relative;width:min(100%,calc((100dvh - 48px)*.6*4/3));aspect-ratio:4/3;margin:0 auto}
+.cdx-hero img,.cdx-hero svg{width:100%;height:100%;object-fit:cover;display:block}
+/* fades the photo's edges into the box so the studio becomes the background */
+.cdx-fade{position:absolute;inset:-1px;pointer-events:none;background:linear-gradient(to right,var(--cbg),transparent 16%,transparent 84%,var(--cbg)),linear-gradient(to bottom,var(--cbg),transparent 14%,transparent 72%,var(--cbg))}
+.cdx-body{position:relative;padding:0 clamp(20px,4vw,48px) clamp(22px,3vw,36px);margin-top:-36px}
+.cdx-head{display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:14px 28px}
+.cdx-head h2{font-size:clamp(28px,3.6vw,44px);line-height:1.05}
+.cdx-spec{margin:8px 0 0;color:var(--mut);font-size:16px}
+.cdx-spec b{color:var(--ink);font-weight:600}
+.cdx-tag{display:inline-block;margin-left:10px;vertical-align:middle;background:var(--red);color:#fff;font:700 13px Inter,sans-serif;padding:4px 10px;border-radius:999px}
+.cdx-price{text-align:right}
+.cdx-price .v{font:800 clamp(28px,3.4vw,40px)/1 "Plus Jakarta Sans",sans-serif;letter-spacing:-.02em}
+.cdx-price small{display:block;color:var(--mut);font-size:14px;margin-top:4px}
+.cd-pkg{margin-top:26px}
 .cd-pkg h3{margin-bottom:4px}
 .cd-note{font-size:14px;color:var(--mut);margin:0 0 14px}
-.cd-scroll{overflow-x:auto}
-.cd table{border-collapse:collapse;width:100%;background:var(--paper);border-radius:14px;overflow:hidden;font-size:15px}
+.cd-scroll{overflow-x:auto;border-radius:14px;box-shadow:0 1px 0 rgba(2,20,50,.06),0 10px 30px rgba(2,20,50,.06)}
+.cd table{border-collapse:collapse;width:100%;background:var(--paper);font-size:15px}
 .cd th,.cd td{padding:10px 14px;text-align:right;white-space:nowrap;border-bottom:1px solid var(--line)}
 .cd th:first-child,.cd td:first-child{text-align:left}
 .cd thead th{background:var(--navy);color:var(--cream);font-weight:700}
@@ -144,8 +150,22 @@ dialog.cd::backdrop{background:rgba(2,18,45,.6)}
 .cd .needs{color:#8a6400;font-weight:600}
 .ph-s{display:none}
 @media (max-width:760px){.ph-s{display:inline}}
-.cd-acts{display:flex;flex-wrap:wrap;gap:10px;align-items:center;padding:18px 26px 24px}
-.cd-acts p{color:var(--mut);font-size:14px}
+.cd-acts{display:flex;flex-wrap:wrap;gap:10px 16px;align-items:center;margin-top:22px}
+.cd-acts p{color:var(--mut);font-size:14px;margin:0}
+/* flight layers used only while the car drives in or out */
+.cdx-gbg{position:fixed;inset:0;background:var(--cbg,#eef0f3);pointer-events:none}
+.cdx-gimg{position:fixed;transform-origin:0 0;pointer-events:none;object-fit:cover;will-change:transform,opacity}
+main.cdx-depth{transition:none;will-change:transform}
+/* drive-in extras: light sweep across the paint and a soft studio flash on arrival */
+.cdx-hero{perspective:1100px}
+.cdx-car{position:absolute;inset:0;transform-style:preserve-3d;will-change:transform}
+.cdx-car img,.cdx-car svg{width:100%;height:100%;object-fit:cover;display:block}
+.cdx-sheen{position:absolute;inset:0;pointer-events:none;overflow:hidden;opacity:0}
+.cdx-sheen i{position:absolute;top:-20%;bottom:-20%;left:0;width:34%;background:linear-gradient(100deg,transparent,rgba(255,255,255,.3) 40%,rgba(255,255,255,.62) 50%,rgba(255,255,255,.3) 60%,transparent);mix-blend-mode:screen;left:-40%}
+.cdx-flash{position:absolute;inset:0;pointer-events:none;opacity:0;background:radial-gradient(60% 45% at 50% 58%,rgba(255,255,255,.85),transparent 70%);mix-blend-mode:overlay}
+.cdx-shadow{position:absolute;left:18%;right:18%;bottom:13%;height:9%;border-radius:50%;background:radial-gradient(closest-side,rgba(2,20,50,.32),transparent);filter:blur(6px);opacity:0;pointer-events:none}
+.cdx-word{display:inline-block;overflow:hidden;vertical-align:bottom;padding-bottom:.08em;margin-bottom:-.08em}
+.cdx-word>span{display:inline-block}
 
 /* budget */
 .budget{background:var(--paper)}
@@ -353,14 +373,14 @@ footer a{color:var(--cream)}
   .brand .bl svg{width:38px;height:38px}
   .brand .bn{font-size:13px}
   .grid{grid-template-columns:1fr}
-  .cd-top{grid-template-columns:1fr}
-  .cd-info,.cd-pkg{padding:18px}
-  .cd-acts{padding:16px 18px 20px}
+  .cdx-panel{width:calc(100% - 20px);max-height:calc(100dvh - 20px);border-radius:20px}
+  .cdx-hero{width:100%}
+  .cdx-body{padding:0 16px 20px;margin-top:-18px}
+  .cdx-price{text-align:left}
   .cd th,.cd td{padding:9px 6px;font-size:13.5px}
   .cd th:first-child,.cd td:first-child{white-space:normal}
   .pk-s,.mo-s{display:none}
   .cd th{white-space:normal}
-  dialog.cd{width:100%;max-width:100%;max-height:100dvh;border-radius:18px 18px 0 0;margin:auto 0 0}
   .bar{display:grid;grid-template-columns:1fr 1fr;gap:10px;position:fixed;inset:auto 0 0;z-index:40;padding:10px 14px calc(10px + env(safe-area-inset-bottom));background:color-mix(in srgb,var(--cream) 94%,transparent);backdrop-filter:blur(10px);border-top:1px solid var(--line)}
   .bar .btn{min-height:50px;padding:0 12px}
   .bar .btn-line{color:var(--navy)}
@@ -588,7 +608,7 @@ footer a{color:var(--cream)}
 </section>
 </main>
 
-<dialog class="cd" id="cd" aria-labelledby="cd-title"><div id="cd-body"></div></dialog>
+<dialog class="cd" id="cd" aria-labelledby="cd-title"><div class="cdx-dim" id="cdDim"></div><div class="cdx-panel" id="cdPanel"><div id="cd-body"></div></div></dialog>
 
 <footer>
   <div class="wrap">
@@ -751,37 +771,125 @@ $("chips").addEventListener("click",e=>{const b=e.target.closest(".chip");if(!b)
 ["q","brand","price","sort"].forEach(id=>$(id).addEventListener("input",renderGrid));
 $("bands").addEventListener("click",e=>{const a=e.target.closest(".band");if(!a)return;$("price").value=a.dataset.range.replace("1000000000000","1000000000000");body="All";renderChips();renderGrid()});
 
-const dlg=$("cd");let lastFocus=null;
-function openCar(id){
-  const c=CARS.find(x=>x.id===id);if(!c){closeCar();return}
+const dlg=$("cd"),panel=$("cdPanel"),dim=$("cdDim");let lastFocus=null,busy=false,openId=null;
+const motionOK=()=>window.gsap&&!matchMedia("(prefers-reduced-motion: reduce)").matches;
+/* average the studio wall colour at the photo's left and right edges */
+function studioColor(im){
+  try{if(!im||!im.complete||!im.naturalWidth)return null;const W=24,H=18,cv=document.createElement("canvas");cv.width=W;cv.height=H;
+    const g=cv.getContext("2d",{willReadFrequently:true});g.drawImage(im,0,0,W,H);const d=g.getImageData(0,0,W,H).data;let r=0,gg=0,b=0,n=0;
+    for(let y=4;y<11;y++)for(const x of [0,1,W-2,W-1]){const i=(y*W+x)*4;r+=d[i];gg+=d[i+1];b+=d[i+2];n++}
+    return `rgb(${Math.round(r/n)},${Math.round(gg/n)},${Math.round(b/n)})`}catch(e){return null}}
+const visibleCard=id=>{const el=document.querySelector(`#grid .car[href="#car-${id}"]`);if(!el)return null;const r=el.getBoundingClientRect();return r.bottom>0&&r.top<innerHeight&&r.width?el:null};
+const insetOf=r=>`inset(${r.top}px ${innerWidth-r.right}px ${innerHeight-r.bottom}px ${r.left}px round `;
+function renderCar(c){
   const terms=[...new Set(c.pk.flatMap(p=>Object.keys(p.m).map(Number)))].sort((a,b)=>b-a);
   const cols=c.pk.map(p=>({...p,real:Math.max(p.down,c.price-p.fin)}));
-  $("cd-body").innerHTML=`<button type="button" class="cd-x" id="cd-x" aria-label="Close">×</button><div class="cd-top"><div class="cd-ph">${img(c,false)}${c.status?`<span class="tag">${esc(c.status)}</span>`:""}</div>
-    <div class="cd-info">
-      <h2 id="cd-title">${esc(c.name)}</h2>
-      <div class="cd-price">${peso(c.price)} <small>cash price</small></div>
-      <dl><dt>Colour</dt><dd>${esc(c.color)}</dd><dt>Body type</dt><dd>${esc(c.body)}</dd><dt>Transmission</dt><dd>${esc(c.trans||"Ask us")}</dd>
-      <dt>Mileage</dt><dd>${esc(km(c))}</dd><dt>Ref no.</dt><dd>${c.id}</dd>${c.status?`<dt>Status</dt><dd>${esc(c.status)}</dd>`:""}</dl></div></div>
-    ${cols.length?`<div class="cd-pkg"><h3>Payment packages</h3>
+  $("cd-body").innerHTML=`<button type="button" class="cdx-x" id="cd-x" aria-label="Close">×</button>
+    <div class="cdx-hero" id="cdHero"><div class="cdx-car" id="cdCar">${img(c,false)}<div class="cdx-flash"></div><div class="cdx-sheen"><i></i></div></div><div class="cdx-fade"></div></div>
+    <div class="cdx-body">
+      <div class="cdx-head cdx-in"><div><h2 id="cd-title">${esc(c.name).split(" ").map(w=>`<span class="cdx-word"><span>${w}</span></span>`).join(" ")}${c.status?`<span class="cdx-tag">${esc(c.status)}</span>`:""}</h2>
+        <p class="cdx-spec"><b>${esc(c.color)}</b> · ${esc(c.body)} · ${esc(c.trans||"Ask us")} · ${esc(km(c))} · Ref ${c.id}</p></div>
+        <div class="cdx-price"><div class="v">${peso(c.price)}</div><small>cash price</small></div></div>
+    ${cols.length?`<div class="cd-pkg cdx-in"><h3>Payment packages</h3>
       <p class="cd-note">Estimated monthly payments through Asialink. The down payment is at least 7% of the price<span class="ph-s"> (marked *)</span>. Subject to credit approval.</p>
       <div class="cd-scroll"><table><thead><tr><th>Package</th>${cols.map(p=>`<th>₱${p.down/1000}K<span class="pk-s"> package</span><small>${peso(p.real)} down</small></th>`).join("")}</tr></thead><tbody>
       <tr class="sub"><td>Amount financed</td>${cols.map(p=>`<td>${peso(p.fin)}</td>`).join("")}</tr>
       ${cols.some(p=>p.real>p.down)?`<tr class="sub"><td>Down payment</td>${cols.map(p=>`<td class="${p.real>p.down?"needs":""}">${peso(p.real)}${p.real>p.down?'<span class="mo-s"> (7% min.)</span><span class="ph-s">*</span>':""}</td>`).join("")}</tr>`:""}
       ${terms.map((n,i)=>`<tr class="${i===0?"k":""}"><td>${n} months</td>${cols.map(p=>`<td>${p.m[n]==null?"—":peso(p.m[n])+'<span class="mo-s">/mo</span>'}</td>`).join("")}</tr>`).join("")}
       </tbody></table></div></div>`:""}
-    <div class="cd-acts"><a class="btn btn-gold" href="tel:09685993215">Call 0968 599 3215</a><p>Mention ref ${c.id} so we know which car you mean.</p></div>`;
+    <div class="cd-acts cdx-in"><a class="btn btn-gold" href="tel:09685993215">Call 0968 599 3215</a><p>Mention ref ${c.id} so we know which car you mean.</p></div></div>`;
   $("cd-x").addEventListener("click",()=>closeCar(true));
-  if(!dlg.open){lastFocus=document.activeElement;dlg.showModal()}
-  dlg.scrollTop=0;$("cd-x").focus();
 }
-function closeCar(fromUser){
-  if(dlg.open)dlg.close();
+let tiltOff=null;
+/* after landing: the car turns a little toward the pointer, as if you are walking around it */
+function enableTilt(){
+  const hero=$("cdHero"),car=$("cdCar");if(!hero||!car||!matchMedia("(pointer:fine)").matches)return;
+  const rx=gsap.quickTo(car,"rotationX",{duration:.6,ease:"power3"}),ry=gsap.quickTo(car,"rotationY",{duration:.6,ease:"power3"});
+  const mv=e=>{const r=hero.getBoundingClientRect();ry(((e.clientX-r.left)/r.width-.5)*10);rx(-((e.clientY-r.top)/r.height-.5)*6)};
+  const lv=()=>{rx(0);ry(0)};
+  hero.addEventListener("pointermove",mv);hero.addEventListener("pointerleave",lv);
+  tiltOff=()=>{hero.removeEventListener("pointermove",mv);hero.removeEventListener("pointerleave",lv);tiltOff=null};
+}
+function openCar(id){
+  const c=CARS.find(x=>x.id===id);if(!c){closeCar();return}
+  if(dlg.open){if(openId!==id&&!busy){openId=id;tiltOff&&tiltOff();renderCar(c);panel.scrollTop=0;motionOK()&&enableTilt()}return}
+  if(busy)return;
+  openId=id;lastFocus=document.activeElement;renderCar(c);
+  const card=visibleCard(id),cimg=card&&card.querySelector(".ph img");
+  panel.style.setProperty("--cbg",studioColor(cimg)||"#eef0f3");
+  dlg.showModal();panel.scrollTop=0;
+  if(!motionOK()){$("cd-x").focus({preventScroll:true});return}
+  busy=true;const g=gsap,hero=$("cdHero"),car=$("cdCar"),fade=panel.querySelector(".cdx-fade");
+  const words=panel.querySelectorAll(".cdx-word>span"),spec=panel.querySelectorAll(".cdx-spec,.cdx-price,.cdx-tag"),blocks=panel.querySelectorAll(".cd-pkg h3,.cd-note,.cd-scroll,.cd-acts");
+  const rows=panel.querySelectorAll(".cd tbody tr");
+  const main=document.querySelector("main");main.classList.add("cdx-depth");
+  const done=()=>{busy=false;$("cd-x").focus({preventScroll:true});enableTilt()};
+  g.fromTo(dim,{opacity:0},{opacity:1,duration:.5,ease:"power1.out"});
+  g.set(main,{transformOrigin:`50% ${scrollY+innerHeight/2}px`});g.to(main,{scale:.965,duration:.8,ease:"power3.inOut"});
+  /* the details: title words rise out of their lines, then specs, table rows and the call button */
+  const reveal=(tl,at)=>{tl.from(words,{yPercent:110,duration:.6,stagger:.05,ease:"power4.out"},at)
+      .from(spec,{autoAlpha:0,y:14,duration:.45,stagger:.06,ease:"power2.out"},at+.12)
+      .from(blocks,{autoAlpha:0,y:24,duration:.5,stagger:.07,ease:"power3.out"},at+.2)
+      .from(rows,{autoAlpha:0,x:-12,duration:.35,stagger:.035,ease:"power2.out"},at+.35)};
+  if(!card){
+    const tl=g.timeline({onComplete:done});
+    tl.fromTo(panel,{opacity:0,y:40,scale:.96},{opacity:1,y:0,scale:1,duration:.6,ease:"power3.out",clearProps:"transform,opacity"},0)
+      .fromTo(car,{x:-60,rotationY:-14,opacity:0},{x:0,rotationY:0,opacity:1,duration:.9,ease:"power3.out"},.05);
+    reveal(tl,.3);return}
+  const pr=panel.getBoundingClientRect(),hr=hero.getBoundingClientRect(),cr=card.getBoundingClientRect(),sr=card.querySelector(".ph").getBoundingClientRect();
+  const gbg=document.createElement("div");gbg.className="cdx-gbg";gbg.style.setProperty("--cbg",getComputedStyle(panel).getPropertyValue("--cbg"));
+  const gim=cimg?cimg.cloneNode():null;
+  dlg.append(gbg);if(gim){gim.className="cdx-gimg";Object.assign(gim.style,{left:hr.left+"px",top:hr.top+"px",width:hr.width+"px",height:hr.height+"px"});dlg.append(gim)}
+  g.set(panel,{opacity:0});if(cimg)cimg.style.visibility="hidden";
+  const tl=g.timeline({onComplete:()=>{gbg.remove();gim&&gim.remove();if(cimg)cimg.style.visibility="";done()}});
+  tl.fromTo(gbg,{clipPath:insetOf(cr)+"18px)"},{clipPath:insetOf(pr)+"26px)",duration:.72,ease:"power3.inOut"},0);
+  if(gim){
+    tl.fromTo(gim,{x:sr.left-hr.left,y:sr.top-hr.top,scale:sr.width/hr.width,borderRadius:18},{x:0,y:0,scale:1,borderRadius:0,duration:.8,ease:"power3.inOut"},0);
+  }
+  /* hand over to the real panel, then settle on the suspension */
+  tl.set(panel,{opacity:1},.8).set(gim||{},{opacity:0},.8).to(gbg,{opacity:0,duration:.01},.8)
+    .fromTo(fade,{opacity:0},{opacity:1,duration:.4},.78)
+    .fromTo(car,{scaleY:1,y:0},{keyframes:[{scaleY:.975,y:5,duration:.12,ease:"power2.out"},{scaleY:1.01,y:-2,duration:.18,ease:"sine.inOut"},{scaleY:1,y:0,duration:.35,ease:"elastic.out(1,.45)"}],transformOrigin:"50% 85%"},.8)
+    /* showroom moment: a soft flash and a light sweep across the paint */
+    .fromTo(car.querySelector(".cdx-flash"),{opacity:0},{keyframes:[{opacity:1,duration:.12},{opacity:0,duration:.6,ease:"power2.out"}]},.82)
+    .set(car.querySelector(".cdx-sheen"),{opacity:1},.9)
+    .fromTo(car.querySelector(".cdx-sheen i"),{xPercent:0,skewX:-14},{xPercent:440,skewX:-14,duration:1.1,ease:"power2.inOut"},.9)
+    .set(car.querySelector(".cdx-sheen"),{opacity:0},2.0);
+  if(!gim)tl.set(panel,{opacity:1},.78);
+  reveal(tl,.62);
+}
+function finishClose(fromUser){
+  if(dlg.open)dlg.close();openId=null;busy=false;
   if(/^#car-/.test(location.hash))history.replaceState(null,"",location.pathname+location.search);
   if(fromUser&&lastFocus&&lastFocus.focus)lastFocus.focus({preventScroll:true});
 }
+function closeCar(fromUser){
+  if(!dlg.open){finishClose(fromUser);return}
+  if(busy)return;
+  tiltOff&&tiltOff();
+  const main=document.querySelector("main");
+  if(!motionOK()){main.classList.remove("cdx-depth");finishClose(fromUser);return}
+  busy=true;const g=gsap,id=openId,hero=$("cdHero"),hr=hero.getBoundingClientRect(),pr=panel.getBoundingClientRect();
+  /* measure where the card will rest once the page scales back to full size */
+  const sc=g.getProperty(main,"scale");g.set(main,{scale:1});const card=visibleCard(id),cimg=card&&card.querySelector(".ph img");
+  const cr0=card&&card.getBoundingClientRect(),sr0=card&&card.querySelector(".ph").getBoundingClientRect();g.set(main,{scale:sc});
+  const end=()=>{g.set([panel,dim,main],{clearProps:"all"});main.classList.remove("cdx-depth");finishClose(fromUser)};
+  g.to(dim,{opacity:0,duration:.55,ease:"power1.in"});
+  g.to(main,{scale:1,duration:.7,ease:"power3.inOut"});
+  if(!card||!cimg||hr.bottom<0||hr.top>innerHeight){g.to(panel,{opacity:0,y:24,scale:.96,duration:.32,ease:"power2.in",onComplete:end});return}
+  /* reverse: the box shrinks back into the card and the car returns home */
+  const cr=cr0,sr=sr0;
+  const gbg=document.createElement("div");gbg.className="cdx-gbg";gbg.style.setProperty("--cbg",getComputedStyle(panel).getPropertyValue("--cbg"));gbg.style.clipPath=insetOf(pr)+"26px)";
+  const gim=cimg.cloneNode();gim.className="cdx-gimg";Object.assign(gim.style,{left:hr.left+"px",top:hr.top+"px",width:hr.width+"px",height:hr.height+"px"});
+  dlg.append(gbg,gim);g.set(panel,{opacity:0});cimg.style.visibility="hidden";
+  g.timeline({onComplete:()=>{gbg.remove();gim.remove();cimg.style.visibility="";end()}})
+   .to(gbg,{clipPath:insetOf(cr)+"18px)",duration:.62,ease:"power3.inOut"},0)
+   .to(gim,{x:sr.left-hr.left,y:sr.top-hr.top,scale:sr.width/hr.width,borderRadius:18,duration:.66,ease:"power3.inOut"},0)
+   .to(gbg,{opacity:0,duration:.12},.6);
+}
 function route(){const m=location.hash.match(/^#car-(\d{1,6})$/);if(m)openCar(m[1]);else if(dlg.open)closeCar(false)}
 dlg.addEventListener("cancel",e=>{e.preventDefault();closeCar(true)});
-dlg.addEventListener("click",e=>{if(e.target===dlg)closeCar(true)});
+dlg.addEventListener("click",e=>{if(e.target===dlg||e.target===dim)closeCar(true)});
 addEventListener("hashchange",route);
 
 const top=$("top");const onScroll=()=>top.classList.toggle("solid",scrollY>40);addEventListener("scroll",onScroll,{passive:true});onScroll();
