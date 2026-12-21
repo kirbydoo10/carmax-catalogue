@@ -223,7 +223,7 @@ main.cdx-depth{transition:none;will-change:transform}
 .wplate{position:absolute;inset:-6% -14%;border-radius:40px;transform:translateZ(-60px);
   background:radial-gradient(closest-side,rgba(224,169,26,.16),transparent 70%),repeating-linear-gradient(0deg,rgba(252,250,241,.05) 0 1px,transparent 1px 28px),repeating-linear-gradient(90deg,rgba(252,250,241,.05) 0 1px,transparent 1px 28px);
   -webkit-mask:radial-gradient(closest-side,#000 55%,transparent);mask:radial-gradient(closest-side,#000 55%,transparent)}
-.wsvg{position:absolute;inset:-4%;width:108%;height:108%;overflow:hidden;transform:translateZ(0);-webkit-mask:radial-gradient(ellipse 58% 52% at 50% 50%,#000 62%,transparent 100%);mask:radial-gradient(ellipse 58% 52% at 50% 50%,#000 62%,transparent 100%)}
+.wsvg{position:absolute;inset:-4%;width:108%;height:108%;overflow:hidden;transform:translateZ(0);-webkit-mask:radial-gradient(ellipse 70% 62% at 50% 50%,#000 78%,transparent 100%);mask:radial-gradient(ellipse 70% 62% at 50% 50%,#000 78%,transparent 100%)}
 .wsvg *{vector-effect:non-scaling-stroke}
 .wstruct{fill:none;stroke:rgba(252,250,241,.42);stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
 .wbase{fill:none;stroke:rgba(252,250,241,.6);stroke-width:1.5;stroke-linecap:round;stroke-linejoin:round}
@@ -257,7 +257,7 @@ main.cdx-depth{transition:none;will-change:transform}
 .w-on .wstage{height:100svh;margin-top:0;padding-top:72px;padding-bottom:24px;box-sizing:border-box}
 .w-on .wviz{height:100%;position:static;align-self:auto}
 .w-on .wbreathe{height:100%}
-.w-on .wcard{height:min(100%,820px);width:auto;max-width:100%}
+.w-on .wcard{height:min(88%,760px);width:auto;max-width:82%}
 .w-on .wsteps{display:block;position:relative;min-height:440px}
 .w-on .wstep{position:absolute;inset:0 0 auto;visibility:hidden}
 .w-on .wstep[data-i="0"]{visibility:visible}
@@ -270,7 +270,7 @@ main.cdx-depth{transition:none;will-change:transform}
   .wviz{position:static;height:auto}
   .wviz .wcard{height:auto;width:min(76%,300px)}
   .w-on .wstage{grid-template-rows:minmax(0,1fr) auto;gap:12px;padding-top:76px;padding-bottom:calc(86px + env(safe-area-inset-bottom))}
-  .w-on .wcard{height:100%}
+  .w-on .wcard{height:80%}
   .w-on .wsteps{min-height:228px}
   .w-on .wstep h3{font-size:26px;margin:2px 0 4px}
   .w-on .wdesc{font-size:14.5px;line-height:1.45}
@@ -395,6 +395,7 @@ footer a{color:var(--cream)}
     <nav class="nav" aria-label="Main">
       <a href="#stock">Cars</a>
       <a href="#financing">Financing</a>
+      <a href="#warranty">Warranty</a>
       <a href="#visit">Visit</a>
       <a class="btn btn-gold" href="tel:09685993215">Call 0968 599 3215</a>
     </nav>
@@ -919,7 +920,7 @@ try{const hero=document.querySelector(".hero");if(innerWidth<760)HERO_ART.lines=
   const stage=sec.querySelector(".wstage"), cam=sec.querySelector("#wcam"), hl=sec.querySelector("#whl");
   const steps=[...sec.querySelectorAll(".wstep")], lit=[...sec.querySelectorAll(".wl")], pins=[...sec.querySelectorAll(".wpin")], dots=[...sec.querySelectorAll(".wdots button")];
   sec.classList.add("w-on");
-  const view=f=>{const s=Math.max(1,Math.min(2.5,Math.min(VW/f[2],VH/f[3])*.9));return{s,x:VW/2-(f[0]+f[2]/2)*s,y:VH/2-(f[1]+f[3]/2)*s}};
+  const view=f=>{const s=Math.max(1,Math.min(1.3,Math.min(VW/f[2],VH/f[3])*.7));const cl=(v,lo)=>Math.min(0,Math.max(lo,v));/* never pan past the car's edges */return{s,x:cl(VW/2-(f[0]+f[2]/2)*s,VW-VW*s),y:cl(VH/2-(f[1]+f[3]/2)*s,VH-VH*s)}};
   const c=view(F[0]);
   const apply=()=>cam.setAttribute("transform",`translate(${c.x.toFixed(2)} ${c.y.toFixed(2)}) scale(${c.s.toFixed(4)})`);apply();
   const pad=f=>({x:f[0]-6,y:f[1]-6,width:f[2]+12,height:f[3]+12});
