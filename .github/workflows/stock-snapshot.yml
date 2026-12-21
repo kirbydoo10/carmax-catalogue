@@ -1,0 +1,47 @@
+# Every 15 minutes, copy the published inventory sheet into stock.csv.
+# Visitors then load stock from this site instead of from Google directly.
+# Only commits when the sheet actually changed.
+name: Stock snapshot
+
+on:
+  schedule:
+    - cron: "*/15 * * * *"
+  workflow_dispatch: {}
+
+permissions:
+  contents: write
+
+concurrency:
+  group: stock-snapshot
+  cancel-in-progress: false
+
+jobs:
+  snapshot:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Download the published sheet
+        env:
+          SHEET_CSV: https://docs.google.com/spreadsheets/d/e/2PACX-1vRPbhoSZvSN46GGhnPuN0Gq-UMsVNshjDDRMSZNNVJHwMXaekvmhJEamzlmm4MpXP9j8wxGvQLgSFHg/pub?gid=1592365519&single=true&output=csv
+        run: |
+          code=$(curl -sSL --retry 3 --max-time 60 -o new.csv -w "%{http_code}" "$SHEET_CSV")
+          echo "HTTP $code, $(wc -l < new.csv) lines"
+          # refuse anything that is not the real sheet (error pages, empty exports)
+          [ "$code" = "200" ] || { echo "::error::Sheet returned HTTP $code"; exit 1; }
+          head -1 new.csv | grep -q '^ref,name,' || { echo "::error::Sheet header looks wrong"; head -3 new.csv; exit 1; }
+          [ "$(grep -c . new.csv)" -ge 2 ] || { echo "::error::Sheet has no cars"; exit 1; }
+          mv new.csv stock.csv
+
+      - name: Commit if the stock changed
+        run: |
+          if git diff --quiet -- stock.csv && git ls-files --error-unmatch stock.csv >/dev/null 2>&1; then
+            echo "No change in stock."
+            exit 0
+          fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add stock.csv
+          git commit -m "Stock snapshot $(date -u +'%Y-%m-%d %H:%M UTC')"
+          git push

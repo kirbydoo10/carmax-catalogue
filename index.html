@@ -896,8 +896,12 @@ addEventListener("hashchange",route);
 const top=$("top");const onScroll=()=>top.classList.toggle("solid",scrollY>40);addEventListener("scroll",onScroll,{passive:true});onScroll();
 
 renderAll();
-fetch(SHEET_CSV,{cache:"no-store"}).then(r=>{if(!r.ok)throw r.status;return r.text()}).then(t=>{
-  const F=fromCSV(t);if(!F.length)throw "empty";CARS=F;renderAll();$("src").textContent="Stock updates live from our inventory sheet.";
+/* Stock comes from stock.csv, a copy of the inventory sheet that a GitHub job refreshes every 15 minutes,
+   so visitors never hit Google directly. If that copy can't load, ask the sheet itself; if that fails too,
+   the list built into this page stays. The ?v= changes every 5 minutes so caches can't serve an old copy for long. */
+const getCSV=u=>fetch(u,{cache:"no-cache"}).then(r=>{if(!r.ok)throw r.status;return r.text()}).then(t=>{const F=fromCSV(t);if(!F.length)throw "empty";return F});
+getCSV("stock.csv?v="+Math.floor(Date.now()/3e5)).catch(e=>{console.warn("Stock copy not loaded, asking the sheet:",e);return getCSV(SHEET_CSV)}).then(F=>{
+  CARS=F;renderAll();$("src").textContent="Stock updates every 15 minutes from our inventory sheet.";
 }).catch(e=>console.warn("Using saved car list; sheet feed not loaded:",e));
 }
 </script>
