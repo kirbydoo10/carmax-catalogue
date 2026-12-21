@@ -3,283 +3,510 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Carmax Available Cars</title>
+<title>Carmax Carmona · Quality used cars in Cavite</title>
+<meta name="description" content="Reconditioned used cars with a 1-year warranty at Slex Autoplex, Carmona, Cavite. See what's in stock and estimate your monthly payment.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@700;800&display=swap" rel="stylesheet">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet">
 <style>
-/* VOICE: friendly showroom, clear prices, no clutter
-   IDEA: a dealership window — every car on a card, tap for its package
-   PICTURE: the car grid itself; each card a flat cartoon car tinted its real colour
-   COLOUR and TYPE: carmax.com.ph brand — navy #03295f, gold #b98600, cream #fcfaf1; Plus Jakarta Sans 800 + Inter
-   LAYOUT: navy hero with count and filters, card grid, detail sheet with 30/50/80 package table, contact footer */
-:root{color-scheme:light dark;
---bg:light-dark(#fcfaf1,#061a38);--card:light-dark(#fff,#0b2650);--ink:light-dark(#03295f,#f3efe2);
---mut:light-dark(#717171,#a9b3c4);--line:light-dark(#e5e4e1,#1c3a66);--gold:#b98600;--gold2:light-dark(#b98600,#e0a91a);
---navy:#03295f;--soft:light-dark(#f3f2ee,#0f2d5a);--red:#d62839}
-:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+:root{
+  --navy:#03295f;--navy2:#021c42;--gold:#b98600;--gold-hi:#e0a91a;--cream:#fcfaf1;--paper:#fff;
+  --ink:#0d2142;--mut:#5d6878;--line:#e6e3da;--soft:#f4f2ea;--red:#c8202f;
+  --r:18px;--pad:max(5vw,20px);--max:1240px;
+}
 *{box-sizing:border-box;min-width:0}
-body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;overflow-x:clip}
-h1,h2,h3,.wm b{font-family:"Plus Jakarta Sans",Inter,sans-serif}
-button,select,input{font:inherit;color:inherit}
-:focus-visible{outline:3px solid var(--gold2);outline-offset:2px}
-.wrap{max-width:1240px;margin:0 auto;padding:0 max(4vw,16px)}
-.top{position:sticky;top:0;z-index:20;background:color-mix(in srgb,var(--bg) 88%,transparent);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
-.top .wrap{display:flex;align-items:center;justify-content:space-between;height:64px;gap:12px}
-.wm{display:flex;flex-direction:column;line-height:1;text-decoration:none}
-.wm b{font-weight:800;font-size:26px;letter-spacing:-.6px;color:var(--gold2)}
-.wm span{font-size:9px;font-weight:600;letter-spacing:.2em;text-transform:uppercase;color:var(--mut);margin-top:3px}
-.call{border:0;cursor:pointer;display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:0 18px;border-radius:999px;background:var(--gold);color:#fff;font-weight:700;text-decoration:none;white-space:nowrap;box-shadow:0 8px 20px rgba(185,134,0,.3)}
-.hero{background:var(--navy);color:#fcfaf1;padding:clamp(28px,4vw,52px) 0 30px}
-.hero h1{margin:0;font-size:clamp(32px,5vw,48px);line-height:1.05;text-wrap:balance;font-weight:800}
-.hero p{margin:10px 0 22px;color:#cfd6e2;max-width:62ch}
-.hero .wm b{font-size:inherit}
-.chips{display:flex;flex-wrap:wrap;gap:8px}
-.chip{min-height:40px;padding:0 16px;border-radius:999px;border:1px solid rgba(252,250,241,.3);background:transparent;color:#fcfaf1;font-weight:600;cursor:pointer}
-.chip[aria-pressed=true]{background:#fcfaf1;color:var(--navy);border-color:#fcfaf1}
-.chip small{opacity:.7;margin-left:4px}
-.tools{display:grid;grid-template-columns:2fr 1fr 1fr;gap:10px;margin-top:14px}
-.tools input,.tools select{height:46px;border-radius:12px;border:0;padding:0 14px;background:#fcfaf1;color:#03295f;font-size:16px;width:100%}
-.res{display:flex;justify-content:space-between;align-items:baseline;flex-wrap:wrap;gap:8px;margin:26px 0 14px}
-.res h2{margin:0;font-size:22px}.res span{color:var(--mut);font-size:14px}
-.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(270px,1fr));gap:18px;padding-bottom:40px}
-.cardx{all:unset;cursor:pointer;display:flex;flex-direction:column;background:var(--card);border:1px solid var(--line);border-radius:16px;overflow:hidden;transition:transform .2s,box-shadow .2s}
-.cardx:hover{transform:translateY(-3px);box-shadow:0 14px 30px rgba(3,41,95,.12)}
-.cardx:focus-visible{outline:3px solid var(--gold2)}
-.pic{position:relative;background:#fff;aspect-ratio:4/3;overflow:hidden;display:grid;place-items:center;border-bottom:1px solid var(--line)}
-.pic svg{width:72%;height:auto}.pic img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block}
-.pic em{position:absolute;bottom:8px;font-style:normal;font-size:12px;color:#8a8f98}
-.tag{position:absolute;top:10px;left:10px;background:var(--red);color:#fff;font-size:12px;font-weight:700;padding:4px 10px;border-radius:999px}
-.body{padding:14px 16px 16px;display:flex;flex-direction:column;gap:4px;flex:1}
-.body h3{margin:0;font-size:17px;line-height:1.25}
-.spec{color:var(--mut);font-size:13px}
-.price{font-family:"Plus Jakarta Sans",sans-serif;font-weight:800;font-size:24px;margin-top:6px;white-space:nowrap}
-.dp{font-size:13px;color:var(--mut);display:flex;justify-content:space-between;gap:8px;border-top:1px dashed var(--line);padding-top:8px;margin-top:auto}
-.dp b{color:var(--gold2);white-space:nowrap}
-.empty{grid-column:1/-1;text-align:center;padding:50px 10px;color:var(--mut)}
-.sheet{position:fixed;inset:0;z-index:50;background:rgba(3,20,45,.55);display:none;align-items:flex-start;justify-content:center;overflow-y:auto;padding:24px 12px}
-.sheet.on{display:flex}
-.panel{background:var(--card);color:var(--ink);border-radius:20px;max-width:880px;width:100%;overflow:hidden;box-shadow:0 30px 60px rgba(0,0,0,.3)}
-.ph{display:grid;grid-template-columns:1.1fr 1fr}
-.ph .pic{aspect-ratio:4/3;border-bottom:0;border-right:1px solid var(--line)}
-.info{padding:22px 24px;position:relative}
-.info h2{margin:0 40px 6px 0;font-size:clamp(22px,3vw,28px);line-height:1.15}
-.x{position:absolute;top:14px;right:14px;width:44px;height:44px;border-radius:50%;border:1px solid var(--line);background:var(--soft);cursor:pointer;font-size:20px}
-dl{display:grid;grid-template-columns:auto 1fr;gap:6px 16px;margin:14px 0;font-size:14px}
-dt{color:var(--mut)}dd{margin:0;font-weight:600}
-.pkg{padding:22px 24px;border-top:1px solid var(--line);background:var(--soft)}
-.pkg h3{margin:0 0 4px;font-size:20px}
-.note{font-size:13px;color:var(--mut);margin:0 0 14px}
-.scroll{overflow-x:auto}
-table{border-collapse:collapse;width:100%;font-size:15px;background:var(--card);border-radius:12px;overflow:hidden}
-th,td{padding:10px 14px;text-align:right;white-space:nowrap;border-bottom:1px solid var(--line)}
-th:first-child,td:first-child{text-align:left}
-thead th{background:var(--navy);color:#fcfaf1;font-weight:700}
-thead th small{display:block;font-weight:500;opacity:.75;font-size:12px}
-tr.k td{font-weight:700}tr.sub td{color:var(--mut);font-size:13px}
-.mock{display:inline-block;background:var(--gold);color:#fff;font-size:12px;font-weight:700;padding:2px 10px;border-radius:999px;margin-left:8px;vertical-align:middle}
-.acts{display:flex;flex-wrap:wrap;gap:10px;padding:18px 24px 24px}
-.ghost{display:inline-flex;align-items:center;min-height:44px;padding:0 18px;border-radius:999px;border:1px solid var(--line);color:var(--ink);text-decoration:none;font-weight:600}
-footer{background:var(--navy);color:#fcfaf1;padding:36px 0;margin-top:10px}
-footer .wrap{display:grid;grid-template-columns:1.2fr 1fr 1fr 1fr;gap:24px}
-footer h4{margin:0 0 6px;color:#e0a91a;font-size:13px}
-footer p{margin:0;font-size:15px;color:#dfe5ee}
-footer a{color:#fcfaf1}
-footer .wm span{color:#c7cfdb}
-.fine{grid-column:1/-1;font-size:13px;color:#aeb9cb;border-top:1px solid rgba(252,250,241,.15);padding-top:16px}
-@media(max-width:760px){.ph{grid-template-columns:1fr}.ph .pic{border-right:0;border-bottom:1px solid var(--line)}footer .wrap{grid-template-columns:1fr 1fr}}
-@media(max-width:600px){.tools{grid-template-columns:1fr 1fr}.tools input{grid-column:1/-1}.call .t{display:none}.info,.pkg{padding:18px}th,td{padding:9px 6px;font-size:13px}.mo{display:none}td:first-child{white-space:normal;width:22%}.pkg{padding:16px 12px}thead th:first-child{font-size:0}thead th:first-child::after{content:"Term";font-size:13px}footer .wrap{grid-template-columns:1fr}}
-@media(prefers-reduced-motion:reduce){.cardx{transition:none}.cardx:hover{transform:none}}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important;animation:none!important}}
+body{margin:0;background:var(--cream);color:var(--ink);font:17px/1.6 Inter,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3,.big{font-family:"Plus Jakarta Sans",Inter,sans-serif;letter-spacing:-.02em;margin:0;text-wrap:balance}
+h2{font-size:clamp(30px,4.4vw,52px);line-height:1.05;font-weight:800}
+h3{font-size:20px;line-height:1.25;font-weight:700}
+p{margin:0;text-wrap:pretty}
+a{color:inherit}
+img{display:block;max-width:100%}
+:focus-visible{outline:3px solid var(--gold-hi);outline-offset:3px;border-radius:6px}
+.wrap{max-width:var(--max);margin:0 auto;padding:0 var(--pad)}
+.sec{padding:clamp(72px,10vw,128px) 0}
+[id]{scroll-margin-top:72px}
+.lede{color:var(--mut);font-size:clamp(17px,1.6vw,19px);max-width:56ch;margin-top:14px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:52px;padding:0 26px;border-radius:999px;font-weight:700;font-size:16px;text-decoration:none;cursor:pointer;border:0;transition:transform .15s,background .15s}
+.btn:hover{transform:translateY(-1px)}
+.btn-gold{background:var(--gold);color:#fff}
+.btn-gold:hover{background:#a37600}
+.btn-line{border:1.5px solid currentColor;background:transparent}
+.btn svg{width:18px;height:18px;flex:none}
+.tlink{font-weight:700;text-decoration:none;border-bottom:2px solid var(--gold);padding-bottom:2px;white-space:nowrap}
+.tlink:hover{color:var(--gold)}
+
+/* header */
+.top{position:fixed;inset:0 0 auto;z-index:30;transition:background .25s,box-shadow .25s;color:var(--cream)}
+.top.solid{background:color-mix(in srgb,var(--navy) 94%,transparent);backdrop-filter:blur(10px);box-shadow:0 1px 0 rgba(255,255,255,.08)}
+.top:not(.solid) .mark{opacity:0;pointer-events:none}
+.mark{transition:opacity .2s}
+.top .wrap{display:flex;align-items:center;justify-content:space-between;height:72px;gap:20px}
+.mark{font:800 26px/1 "Plus Jakarta Sans",sans-serif;letter-spacing:-.04em;color:var(--gold-hi);text-decoration:none}
+.nav{display:flex;align-items:center;gap:30px;font-size:16px;font-weight:600}
+.nav a:not(.btn){text-decoration:none;opacity:.85}
+.nav a:not(.btn):hover{opacity:1}
+.nav .btn{min-height:44px;padding:0 20px}
+
+/* hero */
+.hero{background:var(--navy);color:var(--cream);padding:clamp(112px,12vw,150px) 0 clamp(56px,7vw,88px);position:relative;overflow:hidden}
+.hero::before{content:"";position:absolute;inset:auto -10% -40% -10%;height:70%;background:radial-gradient(ellipse at 50% 100%,rgba(224,169,26,.16),transparent 65%);pointer-events:none}
+.hero .word{font:800 clamp(88px,24.5vw,350px)/.8 "Plus Jakarta Sans",sans-serif;letter-spacing:-.045em;color:var(--gold-hi);margin:0 0 0 -.05em;white-space:nowrap;max-width:none}
+.word span{color:var(--cream)}
+.hero-row{display:grid;grid-template-columns:1.15fr 1fr;gap:clamp(28px,5vw,72px);align-items:end;margin-top:clamp(28px,4vw,52px);position:relative}
+.hero h1{font-size:clamp(28px,3.4vw,44px);line-height:1.1;font-weight:800}
+.hero h1 em{font-style:normal;color:var(--gold-hi)}
+.hero p{color:#c9d2e0;margin-top:14px;max-width:46ch}
+.acts{display:flex;flex-wrap:wrap;gap:12px}
+.hero .acts{justify-content:flex-end}
+.facts{display:flex;flex-wrap:wrap;gap:8px 28px;margin-top:clamp(36px,5vw,56px);padding-top:22px;border-top:1px solid rgba(252,250,241,.16);color:#c9d2e0;font-size:15px;position:relative}
+.facts b{color:var(--cream);font-weight:700}
+
+/* stock rail */
+.head{display:flex;justify-content:space-between;align-items:end;gap:20px;flex-wrap:wrap;margin-bottom:clamp(28px,4vw,44px)}
+.rail{display:grid;grid-auto-flow:column;grid-auto-columns:minmax(280px,1fr);gap:20px;overflow-x:auto;scroll-snap-type:x mandatory;padding:4px var(--pad) 18px;margin:0 calc(-1*var(--pad));scrollbar-width:thin;scroll-padding:0 var(--pad)}
+@media (min-width:1240px){.rail{grid-auto-columns:calc((var(--max) - 2*var(--pad) - 60px)/4)}}
+.car{scroll-snap-align:start;background:var(--paper);border-radius:var(--r);overflow:hidden;text-decoration:none;display:flex;flex-direction:column;border:1px solid var(--line);transition:transform .2s,box-shadow .2s}
+.car:hover{transform:translateY(-4px);box-shadow:0 18px 36px rgba(3,41,95,.12)}
+.car .ph{aspect-ratio:4/3;background:#eef0f3;position:relative}
+.car .ph img{width:100%;height:100%;object-fit:cover}
+.tag{position:absolute;top:12px;left:12px;background:var(--red);color:#fff;font-size:13px;font-weight:700;padding:3px 11px;border-radius:999px}
+.car .bd{padding:16px 18px 18px;display:flex;flex-direction:column;gap:2px;flex:1}
+.car .sp{color:var(--mut);font-size:14px}
+.car .pr{font:800 24px/1.2 "Plus Jakarta Sans",sans-serif;margin-top:10px}
+.car .mo{font-size:14px;color:var(--mut);margin-top:auto;padding-top:10px;border-top:1px dashed var(--line)}
+.car .mo b{color:var(--gold);font-weight:700}
+.railnav{display:flex;gap:8px}
+.railnav button{width:48px;height:48px;border-radius:50%;border:1.5px solid var(--line);background:var(--paper);cursor:pointer;font-size:20px;color:var(--ink)}
+.railnav button:hover{border-color:var(--ink)}
+
+/* budget */
+.budget{background:var(--paper)}
+.bands{display:grid;grid-template-columns:repeat(3,1fr);border-top:2px solid var(--ink)}
+.band{padding:28px 28px 8px 0;text-decoration:none;display:block}
+.band+.band{padding-left:28px;border-left:1px solid var(--line)}
+.band .rng{font-weight:700;font-size:15px;color:var(--mut)}
+.band .n{font:800 clamp(56px,7vw,92px)/1 "Plus Jakarta Sans",sans-serif;letter-spacing:-.04em;margin:10px 0 4px}
+.band .n small{font-size:.28em;letter-spacing:0;font-weight:700;margin-left:6px;color:var(--mut)}
+.band ul{list-style:none;padding:0;margin:14px 0 0;font-size:15px}
+.band li{padding:9px 0;border-top:1px solid var(--line);display:flex;justify-content:space-between;gap:12px}
+.band li span:last-child{font-weight:600;white-space:nowrap}
+.band:hover .n{color:var(--gold)}
+
+/* finance */
+.fin{background:var(--navy);color:var(--cream)}
+.fin .lede{color:#c9d2e0}
+.calc{display:grid;grid-template-columns:minmax(280px,.85fr) 2fr;gap:clamp(24px,4vw,56px);margin-top:clamp(32px,5vw,56px);align-items:start}
+.pick label{display:block;font-weight:700;margin-bottom:10px}
+.pick select{width:100%;height:56px;border-radius:14px;border:0;padding:0 16px;font:600 16px Inter,sans-serif;background:var(--cream);color:var(--navy)}
+.pick .chosen{margin-top:18px;border-radius:14px;overflow:hidden;background:#fff;aspect-ratio:4/3}
+.pick .chosen img{width:100%;height:100%;object-fit:cover}
+.pick .cp{font:800 28px/1.2 "Plus Jakarta Sans",sans-serif;margin-top:14px}
+.pick .cp small{font:500 15px Inter,sans-serif;color:#a9b5c8}
+.pkgs{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+.pkg{border:1.5px solid rgba(252,250,241,.18);border-radius:var(--r);padding:20px;cursor:pointer;background:transparent;color:inherit;text-align:left;font:inherit;transition:border-color .15s,background .15s}
+.pkg[aria-pressed=true]{background:var(--cream);color:var(--navy);border-color:var(--cream)}
+.pkg>span{display:block}
+.pkg .pn{font-weight:700;font-size:15px;opacity:.8}
+.pkg .pd{font:800 clamp(24px,2.6vw,32px)/1.1 "Plus Jakarta Sans",sans-serif;margin-top:6px}
+.pkg .pf{font-size:14px;opacity:.8;margin-top:6px}
+.pkg .warn{font-size:13px;margin-top:8px;color:var(--gold-hi);font-weight:600}
+.pkg[aria-pressed=true] .warn{color:#8a6400}
+.terms{margin-top:18px;display:grid;grid-template-columns:repeat(5,1fr);gap:10px}
+.term{background:rgba(252,250,241,.07);border-radius:14px;padding:16px 12px;text-align:center}
+.term .tm{font-size:14px;opacity:.75}
+.term .tv{font:800 clamp(18px,1.9vw,24px)/1.2 "Plus Jakarta Sans",sans-serif;margin-top:4px;white-space:nowrap}
+.term.na .tv{opacity:.4}
+.fine{font-size:14px;color:#a9b5c8;margin-top:18px;max-width:70ch}
+
+/* promise */
+.promise{display:grid;grid-template-columns:1fr 1fr;gap:clamp(32px,6vw,96px);align-items:center}
+.promise .shot{border-radius:24px;overflow:hidden;aspect-ratio:4/3;background:#eef0f3}
+.promise .shot img{width:100%;height:100%;object-fit:cover}
+.plist{list-style:none;padding:0;margin:32px 0 0}
+.plist li{display:grid;grid-template-columns:40px 1fr;gap:16px;align-items:center;padding:22px 0;border-top:1px solid var(--line)}
+.plist li:last-child{border-bottom:1px solid var(--line)}
+.plist svg{width:28px;height:28px;color:var(--gold)}
+.plist h3{font-size:clamp(20px,2vw,24px)}
+.plist p{color:var(--mut);font-size:16px;margin-top:4px}
+
+/* reserved */
+.moving{background:var(--paper)}
+.mv{display:grid;grid-template-columns:auto 1fr;gap:clamp(28px,6vw,96px);align-items:center}
+.mv .big{font-weight:800;font-size:clamp(120px,20vw,280px);line-height:.85;letter-spacing:-.06em;color:var(--navy)}
+.mv .big span{color:var(--gold)}
+.rlist{display:flex;flex-wrap:wrap;gap:10px;margin-top:24px}
+.rlist a{background:var(--soft);border-radius:999px;padding:8px 16px;font-size:15px;font-weight:600;text-decoration:none}
+.rlist a:hover{background:var(--line)}
+
+/* steps */
+.steps{display:grid;grid-template-columns:repeat(4,1fr);gap:0;margin-top:clamp(32px,5vw,56px);counter-reset:s}
+.step{padding:26px 26px 0 0;border-top:2px solid var(--ink);position:relative}
+.step+.step{padding-left:26px}
+.step::before{content:"";position:absolute;top:-7px;left:0;width:12px;height:12px;border-radius:50%;background:var(--gold)}
+.step+.step::before{left:26px}
+.step p{color:var(--mut);font-size:16px;margin-top:8px}
+
+/* visit */
+.visit{display:block}
+.vcard{background:var(--paper);border-radius:24px;padding:clamp(26px,4vw,44px);border:1px solid var(--line)}
+.vcard dl{margin:30px 0 0;display:grid;grid-template-columns:repeat(4,auto);justify-content:space-between;gap:24px 40px}
+@media (max-width:1000px){.vcard dl{grid-template-columns:1fr 1fr}}
+@media (max-width:560px){.vcard dl{grid-template-columns:1fr}}
+.vcard dt{font-size:14px;color:var(--mut);font-weight:600}
+.vcard dd{margin:2px 0 0;font-size:19px;font-weight:700;line-height:1.4}
+.vcard dd a{text-decoration:none;border-bottom:2px solid var(--gold)}
+
+/* closer */
+.closer{background:var(--navy2);color:var(--cream);text-align:center}
+.closer h2{font-size:clamp(34px,5.4vw,68px)}
+.closer .phone{display:inline-block;font:800 clamp(40px,8vw,104px)/1 "Plus Jakarta Sans",sans-serif;letter-spacing:-.04em;color:var(--gold-hi);text-decoration:none;margin:28px 0 30px}
+.closer .phone:hover{color:#f2c14e}
+.closer .acts{justify-content:center}
+footer{background:var(--navy2);color:#a9b5c8;font-size:15px;padding:0 0 40px}
+footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;border-top:1px solid rgba(252,250,241,.12);padding-top:26px}
+footer a{color:var(--cream)}
+
+/* mobile action bar */
+.bar{display:none}
+
+@media (max-width:1000px){
+  .hero-row{grid-template-columns:1fr}
+  .hero .acts{justify-content:flex-start}
+  .calc{grid-template-columns:1fr}
+  .pick{display:grid;grid-template-columns:1fr 200px;gap:0 18px;align-items:start}
+  .pick label,.pick select{grid-column:1}
+  .pick .chosen{grid-column:2;grid-row:1/span 3;margin:0}
+  .pick .cp{grid-column:1}
+  .promise{grid-template-columns:1fr}
+  .bands{grid-template-columns:1fr;border-top:0}
+  .band,.band+.band{padding:24px 0 6px;border-left:0;border-top:2px solid var(--ink)}
+  .band+.band{margin-top:28px}
+  .band ul{columns:2;column-gap:32px}
+  .band li{break-inside:avoid}
+  .steps{grid-template-columns:1fr 1fr;row-gap:36px}
+  .step:nth-child(3){padding-left:0}.step:nth-child(3)::before{left:0}
+}
+@media (max-width:760px){
+  body{font-size:16px;padding-bottom:76px}
+  .nav a:not(.btn){display:none}
+  .nav .btn{display:none}
+  .top .wrap{height:62px}
+  .hero{padding-top:104px}
+  .hero .word{font-size:clamp(72px,25.5vw,200px)}
+  .band ul{columns:1}
+  .pkgs{grid-template-columns:1fr;gap:10px}
+  .pkg{display:grid;grid-template-columns:1fr auto;align-items:center;gap:2px 14px;padding:16px 18px}
+  .pkg .pd{grid-column:2;grid-row:1/span 2;margin:0;text-align:right;font-size:21px}
+  .pkg .pn,.pkg .pf{white-space:nowrap}
+  .pick .cp small{display:block;margin-top:2px}
+  .pkg .warn{grid-column:1/-1}
+  .terms{grid-template-columns:repeat(3,1fr)}
+  .pick{grid-template-columns:1fr 120px}
+  .mv{grid-template-columns:1fr}
+  .steps{grid-template-columns:1fr}
+  .step,.step+.step,.step:nth-child(3){padding:22px 0 0}
+  .step::before,.step+.step::before,.step:nth-child(3)::before{left:0}
+  .rail{grid-auto-columns:82%}
+  .railnav{display:none}
+  .bar{display:grid;grid-template-columns:1fr 1fr;gap:10px;position:fixed;inset:auto 0 0;z-index:40;padding:10px 14px calc(10px + env(safe-area-inset-bottom));background:color-mix(in srgb,var(--cream) 94%,transparent);backdrop-filter:blur(10px);border-top:1px solid var(--line)}
+  .bar .btn{min-height:50px;padding:0 12px}
+  .bar .btn-line{color:var(--navy)}
+}
 </style>
 </head>
 <body>
-<header class="top"><div class="wrap">
-  <a class="wm" href="#" aria-label="Automate by Carmax home"><b>automate</b><span>by carmax</span></a>
-  <a class="call" href="tel:09685993215">Call <span class="t">0968 599 3215</span></a>
-</div></header>
 
-<section class="hero"><div class="wrap">
-  <h1 id="count">Available cars</h1>
-  <p>Every unit below is ready to view at our Carmona showroom. Tap a car to see its details and payment packages at ₱30K, ₱50K or ₱80K down.</p>
-  <div class="chips" id="chips" role="group" aria-label="Filter by body type"></div>
-  <div class="tools">
-    <input id="q" type="search" placeholder="Search model, e.g. Vios, Navara" aria-label="Search cars">
-    <select id="price" aria-label="Price range">
-      <option value="">Any price</option><option value="0-600000">Up to ₱600,000</option>
-      <option value="600000-800000">₱600,000 – ₱800,000</option><option value="800000-99999999">₱800,000 and up</option>
-    </select>
-    <select id="sort" aria-label="Sort">
-      <option value="price">Price: low to high</option><option value="-price">Price: high to low</option>
-      <option value="-year">Newest first</option><option value="km">Lowest mileage</option>
-    </select>
+<header class="top" id="top">
+  <div class="wrap">
+    <a class="mark" href="#main" aria-label="Carmax home">carmax</a>
+    <nav class="nav" aria-label="Main">
+      <a href="#stock">Cars</a>
+      <a href="#financing">Financing</a>
+      <a href="#visit">Visit</a>
+      <a class="btn btn-gold" href="tel:09685993215">Call 0968 599 3215</a>
+    </nav>
   </div>
-</div></section>
+</header>
 
-<main class="wrap">
-  <div class="res"><h2 id="rtitle">All cars</h2><span id="asof">Prices as of December 21, 2026 · subject to change without notice</span></div>
-  <div class="grid" id="grid"></div>
+<main id="main">
+
+<!-- 1. Opening -->
+<section class="hero" aria-labelledby="h1">
+  <div class="wrap">
+    <p class="word" aria-hidden="true">carmax</p>
+    <div class="hero-row">
+      <div>
+        <h1 id="h1">Buy with confidence. <em>Quality used cars in Carmona, Cavite.</em></h1>
+        <p>Every car is reconditioned and comes with a 1-year warranty. Pick one online, then see it at our showroom.</p>
+      </div>
+      <div class="acts">
+        <a class="btn btn-gold" href="cars.html" data-count-cta>See all cars</a>
+        <a class="btn btn-line" href="tel:09685993215">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1.9.4 1.8.7 2.7a2 2 0 0 1-.5 2.1L8 9.8a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.7.7a2 2 0 0 1 1.7 2z"/></svg>
+          0968 599 3215</a>
+      </div>
+    </div>
+    <div class="facts">
+      <span><b data-n="total">—</b> cars in stock</span>
+      <span>From <b data-n="min">—</b></span>
+      <span>Slex Autoplex, Carmona</span>
+      <span>Open daily, 9am – 6pm</span>
+    </div>
+  </div>
+</section>
+
+<!-- 2. In stock -->
+<section class="sec" id="stock" aria-labelledby="h-stock">
+  <div class="wrap">
+    <div class="head">
+      <div>
+        <h2 id="h-stock">On the lot right now</h2>
+        <p class="lede">Real photos from our studio. Tap a car for its full details and payment packages.</p>
+      </div>
+      <div class="railnav">
+        <button type="button" data-rail="-1" aria-label="Scroll cars left">←</button>
+        <button type="button" data-rail="1" aria-label="Scroll cars right">→</button>
+      </div>
+    </div>
+    <div class="rail" id="rail" tabindex="0" aria-label="Cars in stock"></div>
+    <p style="margin-top:22px"><a class="tlink" href="cars.html" data-count-link>See every car</a></p>
+  </div>
+</section>
+
+<!-- 3. Budget -->
+<section class="sec budget" aria-labelledby="h-budget">
+  <div class="wrap">
+    <div class="head">
+      <div>
+        <h2 id="h-budget">Something for every budget</h2>
+        <p class="lede">Cash prices for the cars we have today.</p>
+      </div>
+    </div>
+    <div class="bands" id="bands"></div>
+  </div>
+</section>
+
+<!-- 4. Financing -->
+<section class="sec fin" id="financing" aria-labelledby="h-fin">
+  <div class="wrap">
+    <h2 id="h-fin">Work out your monthly payment</h2>
+    <p class="lede">Choose a car and a down payment package. Figures come from our financing partner Asialink's current rates.</p>
+    <div class="calc">
+      <div class="pick">
+        <label for="carpick">Car</label>
+        <select id="carpick"></select>
+        <div class="chosen" id="chosen"></div>
+        <div class="cp" id="cprice"></div>
+      </div>
+      <div>
+        <div class="pkgs" id="pkgs" role="group" aria-label="Down payment package"></div>
+        <div class="terms" id="terms" aria-live="polite"></div>
+        <p class="fine">Asialink finances up to 93% of the cash price, so the down payment is at least 7%. These are estimates, not a loan offer. Final terms depend on credit approval.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 5. Promise -->
+<section class="sec" aria-labelledby="h-promise">
+  <div class="wrap promise">
+    <div class="shot"><img src="photos/7942.jpg" alt="Black 2023 Toyota Veloz V in the Carmax photo studio" loading="lazy" width="1000" height="750"></div>
+    <div>
+      <h2 id="h-promise">What comes with every car</h2>
+      <ul class="plist">
+        <li>
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.8-3.8a6 6 0 0 1-7.9 7.9l-6.9 6.9a2.1 2.1 0 0 1-3-3l6.9-6.9a6 6 0 0 1 7.9-7.9z"/></svg>
+          <div><h3>Professionally reconditioned</h3></div>
+        </li>
+        <li>
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="m9 12 2 2 4-4"/></svg>
+          <div><h3>1-year warranty</h3></div>
+        </li>
+        <li>
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M2 12h20M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg>
+          <div><h3>Nationwide coverage</h3></div>
+        </li>
+      </ul>
+      <p class="lede" style="margin-top:22px">Ask us what the warranty covers for the car you like. <a class="tlink" href="tel:09685993215">0968 599 3215</a></p>
+    </div>
+  </div>
+</section>
+
+<!-- 6. Moving fast -->
+<section class="sec moving" aria-labelledby="h-moving">
+  <div class="wrap mv">
+    <p class="big" aria-hidden="true"><span data-n="reserved">—</span></p>
+    <div>
+      <h2 id="h-moving"><span data-n="reservedText">Some of our cars</span> are already reserved</h2>
+      <p class="lede">Good units go quickly. If you see one you like, call us and mention its ref number.</p>
+      <div class="rlist" id="rlist"></div>
+    </div>
+  </div>
+</section>
+
+<!-- 7. How to buy -->
+<section class="sec" aria-labelledby="h-steps">
+  <div class="wrap">
+    <h2 id="h-steps">How buying works</h2>
+    <ol class="steps" style="list-style:none;padding:0">
+      <li class="step"><h3>Pick a car</h3><p>Browse the cars online and note the ref number.</p></li>
+      <li class="step"><h3>Call or text us</h3><p>Ask anything on 0968 599 3215. Mention the ref so we know which car you mean.</p></li>
+      <li class="step"><h3>See it in person</h3><p>Visit the showroom at Slex Autoplex and take a closer look.</p></li>
+      <li class="step"><h3>Choose how to pay</h3><p>Pay cash, or apply for financing with one of our down payment packages.</p></li>
+    </ol>
+  </div>
+</section>
+
+<!-- 8. Visit -->
+<section class="sec" id="visit" aria-labelledby="h-visit" style="padding-top:0">
+  <div class="wrap visit">
+    <div class="vcard">
+      <h2 id="h-visit">Visit the showroom</h2>
+      <dl>
+        <div><dt>Address</dt><dd>Slex Autoplex, Biñan/Carmona Exit,<br>Carmona, Cavite 4116</dd></div>
+        <div><dt>Hours</dt><dd>Open daily,<br><span style="white-space:nowrap">9am – 6pm</span></dd></div>
+        <div><dt>Call or text</dt><dd><a href="tel:09685993215">0968 599 3215</a></dd></div>
+        <div><dt>Facebook</dt><dd>Carmax Carmona</dd></div>
+      </dl>
+      <p style="margin-top:28px"><a class="btn btn-gold" href="https://www.google.com/maps/search/?api=1&amp;query=Slex%20Autoplex%20Carmona%20Cavite" target="_blank" rel="noopener">Get directions</a></p>
+    </div>
+  </div>
+</section>
+
+<!-- 9. Closer -->
+<section class="sec closer" aria-labelledby="h-close">
+  <div class="wrap">
+    <h2 id="h-close">Found one you like?</h2>
+    <a class="phone" href="tel:09685993215">0968 599 3215</a>
+    <div class="acts">
+      <a class="btn btn-gold" href="cars.html">Browse all cars</a>
+      <a class="btn btn-line" href="#financing">Work out a payment</a>
+    </div>
+  </div>
+</section>
 </main>
 
-<footer><div class="wrap">
-  <div><a class="wm" href="#"><b>automate</b><span>by carmax philippines</span></a></div>
-  <div><h4>Call or text</h4><p><a href="tel:09685993215">0968 599 3215</a></p></div>
-  <div><h4>Facebook</h4><p>Carmax Carmona</p></div>
-  <div><h4>Showroom</h4><p><a href="https://www.google.com/maps/search/?api=1&query=Slex%20Autoplex%20Carmona%20Cavite">Slex Autoplex, Biñan/Carmona Exit, Carmona, Cavite 4116</a><br>Open daily, 9am – 6pm</p></div>
-  <div class="fine">Down payment amounts are based on the cash price. Final terms and monthly amortization depend on financing approval. Photos for some units are coming soon.</div>
-</div></footer>
+<footer>
+  <div class="wrap">
+    <span><span class="mark" style="font-size:20px">carmax</span>&nbsp; Carmona, Cavite</span>
+    <span>Prices are subject to change without notice. <span id="src"></span></span>
+  </div>
+</footer>
 
-<div class="sheet" id="sheet" role="dialog" aria-modal="true" aria-labelledby="dt"><div class="panel" id="panel"></div></div>
+<div class="bar">
+  <a class="btn btn-line" href="cars.html">See cars</a>
+  <a class="btn btn-gold" href="tel:09685993215">Call us</a>
+</div>
 
 <script>
 {
-/* ===== SETTINGS ===== */
-const SHEET_CSV = "https://docs.google.com/spreadsheets/d/e/2PACX-1vRPbhoSZvSN46GGhnPuN0Gq-UMsVNshjDDRMSZNNVJHwMXaekvmhJEamzlmm4MpXP9j8wxGvQLgSFHg/pub?gid=1592365519&single=true&output=csv";          // published CSV link of the "Website Feed" tab (CARMAX CATALOGUE CALCULATOR sheet)
-const SHOW_MONTHLY = false;     // turn on when the real Carmax calculator is plugged in
-const MESSENGER = "";           // Carmax Carmona page link, e.g. "https://m.me/carmaxcarmona"
-const LA_BUTTON = "";           // LiveAgent chat button ID (from carmaxphilippines.ladesk.com)
-/* ===== MOCK FINANCING — replace with the real Carmax calculator ===== */
-const MOCK = { terms:[12,24,36,48,60], addOnRatePerMonth:0.015 }; // placeholder flat add-on rate
-const DOWNS = [0.30,0.50,0.80];
-const monthly = (fin,n) => Math.round(fin*(1+MOCK.addOnRatePerMonth*n)/n);
-/* ===== UNIT PACKAGES (real) — from FOR AGENTS sheet: GP FIN + AOR tabs =====
-   Amount financed: bank finances at most 93% of the price (GP FIN), else price minus DP.
-   Monthly: ASIALINK, 2022-2026 units (AOR): 60 mos = AF*1.2% + AF/60; 12-48 mos = AF*1.275% + AF/n */
-/* Asialink rates by year model (AOR tab). Monthly = AF x rate + AF / months. No 60 months for 2019 and older. */
-const AL=[ {from:2022, r:{60:.012,48:.01275,36:.01275,24:.01275,12:.01275}},
-           {from:2020, r:{60:.012,48:.013,36:.01275,24:.01275,12:.01275}},
-           {from:2015, r:{48:.013,36:.01225,24:.01225,12:.01325}},
-           {from:0,    r:{48:.01575,36:.015,24:.015,12:.01575}} ];
-const lenderFor=c=>{const b=AL.find(x=>c.year>=x.from);return {terms:Object.keys(b.r).map(Number).sort((a,b)=>b-a),rate:n=>b.r[n]}};
-const PKG={ downs:[30000,50000,80000], maxAF:0.93 };
-function pkg(c){
-  if(c.feed) return {real:true, lender:{terms:c.feed.terms}, cols:c.feed.cols};
-  const L=lenderFor(c);
-  return {real:true, lender:L, cols:PKG.downs.map(down=>{const fin=Math.min(Math.round(c.price*PKG.maxAF),c.price-down);
-    return {label:`₱${down/1000}K down`,down,fin,m:Object.fromEntries(L.terms.map(n=>[n,amort(L,fin,n)]))}})};
-}
-const amort=(L,fin,n)=>Math.round(fin*L.rate(n)+fin/n);
-/* ===== Cars: from NOV_OPS_TRACKER › AVAILABLE UNITS (For Release units excluded) ===== */
-let C = [
-["1950","2021 Honda Brio V","Gray","Hatchback","Automatic",33624,530000],
-["2994","2022 Honda Brio V","White","Hatchback","Automatic",65094,550000],
-["7271","2018 Volkswagen Lavida","White","Sedan","Automatic",150,600000,"","150 km"],
-["5543","2025 Toyota Vios XLE","Black","Sedan","Automatic",27000,650000],
-["7746","2025 Toyota Vios XLE","Black","Sedan","Automatic",25000,650000],
-["3781","2021 Honda City S","Red","Sedan","Automatic",60341,620000,"Reserved"],
-["5265","2019 Hyundai Reina","White","Sedan","Manual",null,400000],
-["8241","2024 Toyota Vios XLE","Blue","Sedan","Automatic",22000,590000],
-["4769","2023 Toyota Vios XLE","Black","Sedan","Automatic",35000,565000,"Reserved"],
-["4005","2024 Toyota Vios XLE","Silver","Sedan","Automatic",27698,595000],
-["3588","2026 Toyota Vios 1.3 XLE","Silver","Sedan","CVT",9059,685000,"Reserved"],
-["8658","2024 Nissan Almera VL","White","Sedan","Automatic",6000,760000,"","6K km"],
-["4935","2024 Nissan Almera VL","Blue","Sedan","Automatic",11150,760000],
-["9985","2024 Nissan Almera VL","Blue","Sedan","Automatic",6238,760000],
-["2162","2025 Toyota Avanza 1.3 E","Green","SUV","CVT",13778,870000,"Reserved"],
-["7352","2018 Toyota Innova G Diesel","Maroon","SUV","Automatic",57000,830000],
-["3409","2023 Toyota Rush GR-S","White","SUV","Automatic",37000,830000],
-["7942","2023 Toyota Veloz V","Black","SUV","Automatic",46000,900000,"","46K km"],
-["6520","2025 Toyota Hilux Tamaraw 2.4 FX","White","Utility Van","Manual",15000,880000],
-["6627","2019 Honda BR-V 1.5 S","Silver","SUV","CVT",101996,580000],
-["6829","2019 Honda BR-V 1.5 S","Silver","SUV","CVT",111054,580000],
-["5562","2022 Toyota Avanza 1.3 E","Silver","SUV","CVT",80757,600000],
-["7010","2026 Toyota Tamaraw","White","Utility Van","Manual",8000,900000]
-].map(([id,name,color,body,trans,km,price,status,kl])=>({id,name,color,body,trans,km,price,kl,status:status||"",year:+name.slice(0,4)}));
-const TINT={Gray:"#8d939b",White:"#f4f4f2",Black:"#2b2f36","Mica Red":"#a3162a",Red:"#d1242f",Silver:"#c3c8ce",Orange:"#e7792b",Blue:"#2f5fb3",Green:"#3f8a5a",Maroon:"#6e1f2a"};
-const ORDER=["Hatchback","Sedan","SUV","Pick-Up","Van","Utility Van"];
-const peso=n=>"₱"+n.toLocaleString("en-PH");
-const km=c=>c.km==null?"Mileage: ask us":c.kl||c.km.toLocaleString("en-PH")+" km";
-const esc=s=>String(s).replace(/[&<>"']/g,m=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[m]));
-const car=(col,tall)=>{const f=TINT[col]||"#9aa3ad";return `<svg viewBox="0 0 220 110" aria-hidden="true">
-<ellipse cx="110" cy="98" rx="96" ry="7" fill="#03295f" opacity=".1"/>
-<path d="M22 70 Q22 54 40 52 L62 50 Q78 ${tall?22:28} 108 ${tall?22:28} L138 ${tall?22:28} Q158 ${tall?22:28} 172 50 L190 54 Q202 57 202 70 L202 80 Q202 86 196 86 L28 86 Q22 86 22 80Z" fill="${f}" stroke="#03295f" stroke-width="3" stroke-linejoin="round"/>
-<path d="M72 50 Q84 ${tall?30:35} 106 ${tall?30:35} L106 50Z M114 50 L114 ${tall?30:35} L136 ${tall?30:35} Q152 ${tall?30:35} 162 50Z" fill="#cfe6f5" stroke="#03295f" stroke-width="2.5" stroke-linejoin="round"/>
-<path d="M30 64 L48 62" stroke="#fff" stroke-width="3" stroke-linecap="round" opacity=".7"/>
-<circle cx="196" cy="64" r="4" fill="#f2c14e"/><rect x="22" y="70" width="8" height="6" rx="2" fill="#d1242f" opacity=".8"/>
-${[62,164].map(x=>`<circle cx="${x}" cy="86" r="15" fill="#03295f"/><circle cx="${x}" cy="86" r="6.5" fill="#d9dee3"/>`).join("")}</svg>`};
-const PH=new Set(["3588","7746","4769","4005","8241","4935","9985","7010","5265","2994","7942","9278","8658","7271","5543","4313","7352","3781","1950","3409","2724","6520","2162"]);
-if(LA_BUTTON){const sc=document.createElement("script");sc.id="la_x2s6df8d";sc.defer=true;sc.src="https://carmaxphilippines.ladesk.com/scripts/track.js";document.head.appendChild(sc);}
-document.addEventListener("click",e=>{const b=e.target.closest("[data-chat]");if(!b||!window.LiveAgent)return;const c=C.find(x=>x.id===b.dataset.chat);
-  try{LiveAgent.clearAllUserDetails&&LiveAgent.clearAllUserDetails();LiveAgent.addTicketField&&LiveAgent.addTicketField("car",msg(c));}catch(_){}
-  try{LiveAgent.startChat?LiveAgent.startChat(LA_BUTTON):LiveAgent.createButton(LA_BUTTON,b);}catch(_){location.href="tel:09685993215"}});
-const noPic=c=>`${car(c.color,tall(c.body))}<em>Photos coming soon</em>`;
-const pic=(c,lazy)=>(c.photo??PH.has(c.id))?`<img src="photos/${c.id}.jpg" alt="${esc(c.color+" "+c.name)}"${lazy?' loading="lazy"':""} onerror="this.parentNode.insertAdjacentHTML('afterbegin',window.__noPic('${c.id}'));this.remove()">`:noPic(c);
-window.__noPic=id=>{const c=C.find(x=>x.id===id);return c?noPic(c):""};
-const tall=b=>b!=="Sedan"&&b!=="Hatchback";
-let body="All";const $=id=>document.getElementById(id);
-function initUI(){
-  const counts=ORDER.map(b=>[b,C.filter(c=>c.body===b).length]).filter(x=>x[1]);
-  if(!ORDER.includes(body)&&body!=="All") body="All";
-  $("chips").innerHTML=[["All",C.length],...counts].map(([b,n])=>`<button class="chip" data-b="${b}" aria-pressed="${b===body}">${b}<small>${n}</small></button>`).join("");
-  $("count").innerHTML=`${C.length} cars available now`;
-}
-initUI();
-function render(){
-  const q=$("q").value.trim().toLowerCase(),[lo,hi]=($("price").value||"0-1e12").split("-").map(Number),s=$("sort").value;
-  let L=C.filter(c=>(body==="All"||c.body===body)&&c.price>=lo&&c.price<=hi&&(!q||(c.name+" "+c.color+" "+c.body).toLowerCase().includes(q)));
-  const k=s.replace("-",""),d=s[0]==="-"?-1:1;
-  L.sort((a,b)=>k==="km"?((a.km??1e9)-(b.km??1e9)):d*(a[k]-b[k]));
-  $("rtitle").textContent=(body==="All"?"All cars":body)+" · "+L.length+(L.length===1?" car":" cars");
-  $("grid").innerHTML=L.length?L.map(c=>`<button class="cardx" data-id="${c.id}" aria-label="${esc(c.name)}, ${esc(c.color)}, ${peso(c.price)}">
-    <div class="pic">${pic(c,true)}${c.status?`<span class="tag">${esc(c.status)}</span>`:""}</div>
-    <div class="body"><h3>${esc(c.name)}</h3><div class="spec">${esc(c.color)} · ${esc(c.body)}${c.trans?" · "+esc(c.trans):""} · ${km(c)}</div>
-    <div class="price">${peso(c.price)}</div>
-    ${(()=>{const K=pkg(c),d=K.cols[0];return K.real?`<div class="dp"><span>${d.label}</span><b>${peso(d.m[K.lender.terms[0]])}/mo · ${K.lender.terms[0]} mos</b></div>`:`<div class="dp"><span>${d.label}</span><b>${peso(d.down)}</b></div>`})()}</div></button>`).join("")
-    :`<div class="empty">No cars match. Try another body type or price range.</div>`;
-}
-function open(id){
-  const c=C.find(x=>x.id===id);if(!c)return close();
-  const K=pkg(c),D=K.cols,showMo=K.real||SHOW_MONTHLY,terms=K.real?K.lender.terms:MOCK.terms,mo=(d,n)=>K.real?d.m[n]:monthly(d.fin,n);
-  $("panel").innerHTML=`<div class="ph"><div class="pic">${pic(c,false)}${c.status?`<span class="tag">${esc(c.status)}</span>`:""}</div>
-  <div class="info"><button class="x" id="x" aria-label="Close">×</button><h2 id="dt">${esc(c.name)}</h2>
-  <div class="price">${peso(c.price)} <span class="spec" style="font-family:Inter;font-weight:500">cash price</span></div>
-  <dl><dt>Color</dt><dd>${esc(c.color)}</dd><dt>Body type</dt><dd>${esc(c.body)}</dd><dt>Transmission</dt><dd>${esc(c.trans||"Ask us")}</dd>
-  <dt>Mileage</dt><dd>${c.km==null?"Ask us":km(c)}</dd><dt>Ref no.</dt><dd>${c.id}</dd></dl></div></div>
-  <div class="pkg"><h3>Unit package${showMo?'<span class="mock">Sample computation</span>':''}</h3>
-  <p class="note">${showMo?"Estimated monthly amortization through our financing partner. Subject to credit approval; final amounts may change.":"Pick a down payment. Message us for monthly terms — final terms depend on financing approval."}</p>
-  <div class="scroll"><table><thead><tr><th>Down payment</th>${D.map(d=>`<th>${d.label}<small>${peso(d.down)}</small></th>`).join("")}</tr></thead><tbody>
-  <tr class="sub"><td>Amount financed</td>${D.map(d=>`<td>${peso(d.fin)}</td>`).join("")}</tr>
-  ${(showMo?terms:[]).map(n=>`<tr class="${n===terms[0]?"k":""}"><td>${n} months</td>${D.map(d=>`<td>${d.m&&d.m[n]==null?"—":peso(mo(d,n))+'<span class="mo">/mo</span>'}</td>`).join("")}</tr>`).join("")}
-  </tbody></table></div></div>
-  <div class="acts">${LA_BUTTON?`<button class="call" data-chat="${c.id}">Chat with an agent</button>`:""}${MESSENGER?`<a class="${LA_BUTTON?"ghost":"call"}" href="${MESSENGER}?text=${encodeURIComponent(msg(c))}" target="_blank" rel="noopener">Message us on Messenger</a>`:""}<a class="${LA_BUTTON||MESSENGER?"ghost":"call"}" href="tel:09685993215">Call 0968 599 3215</a></div><p class="note" style="padding:0 24px 20px;margin:0">Mention ref ${c.id} so our agent knows which car you mean.</p>`;
-  $("sheet").classList.add("on");document.body.style.overflow="hidden";$("x").focus();
-}
-const msg=c=>`Hi Carmax! I'm interested in the ${c.color} ${c.name} (Ref ${c.id}) listed at ${peso(c.price)}.`;
-function close(){$("sheet").classList.remove("on");document.body.style.overflow="";}
-function route(){const m=location.hash.match(/^#car-(\d{4})$/);m?open(m[1]):close();}
-$("chips").addEventListener("click",e=>{const b=e.target.closest(".chip");if(!b)return;body=b.dataset.b;
-  document.querySelectorAll(".chip").forEach(x=>x.setAttribute("aria-pressed",x===b));render();});
-["q","price","sort"].forEach(i=>$(i).addEventListener("input",render));
-$("grid").addEventListener("click",e=>{const b=e.target.closest(".cardx");if(b)location.hash="car-"+b.dataset.id;});
-$("sheet").addEventListener("click",e=>{if(e.target.id==="sheet"||e.target.id==="x")location.hash="";});
-document.addEventListener("keydown",e=>{if(e.key==="Escape"&&$("sheet").classList.contains("on"))location.hash="";});
-addEventListener("hashchange",route);
-render();route();
-/* ===== Live data from the Google Sheet (Website Feed tab, published as CSV) ===== */
+/* Old catalogue links like /#car-1950 now live on cars.html */
+if(/^#car-\d+$/.test(location.hash)){location.replace("cars.html"+location.hash)}
+const SHEET_CSV="https://docs.google.com/spreadsheets/d/e/2PACX-1vRPbhoSZvSN46GGhnPuN0Gq-UMsVNshjDDRMSZNNVJHwMXaekvmhJEamzlmm4MpXP9j8wxGvQLgSFHg/pub?gid=1592365519&single=true&output=csv";
+/* Cars whose photo file is a copy of another car's photo: never shown with a photo here */
+const BORROWED=new Set(["4935","9985","7746","4769","7010","3588"]);
+const SNAPSHOT=[{"id":"1950","name":"2021 Honda Brio V","color":"Gray","body":"Hatchback","trans":"Automatic","km":33624,"kl":"","price":530000,"status":"","photo":true,"pk":[{"down":30000,"fin":492900,"m":{"60":14130,"48":16676,"36":19976,"24":26822,"12":47359}},{"down":50000,"fin":480000,"m":{"60":13760,"48":16240,"36":19453,"24":26120,"12":46120}},{"down":80000,"fin":450000,"m":{"60":12900,"48":15225,"36":18238,"24":24488,"12":43238}}]},{"id":"2994","name":"2022 Honda Brio V","color":"White","body":"Hatchback","trans":"Automatic","km":65094,"kl":"","price":550000,"status":"","photo":true,"pk":[{"down":30000,"fin":511500,"m":{"60":14663,"48":17178,"36":20730,"24":27834,"12":49147}},{"down":50000,"fin":500000,"m":{"60":14333,"48":16792,"36":20264,"24":27208,"12":48042}},{"down":80000,"fin":470000,"m":{"60":13473,"48":15784,"36":19048,"24":25576,"12":45159}}]},{"id":"7271","name":"2018 Volkswagen Lavida","color":"White","body":"Sedan","trans":"Automatic","km":150,"kl":"150 km","price":600000,"status":"","photo":true,"pk":[{"down":30000,"fin":558000,"m":{"48":18879,"36":22336,"24":30086,"12":53894}},{"down":50000,"fin":550000,"m":{"48":18608,"36":22015,"24":29654,"12":53121}},{"down":80000,"fin":520000,"m":{"48":17593,"36":20814,"24":28037,"12":50223}}]},{"id":"5543","name":"2025 Toyota Vios XLE","color":"Black","body":"Sedan","trans":"Automatic","km":27000,"kl":"","price":650000,"status":"","photo":true,"pk":[{"down":30000,"fin":604500,"m":{"60":17329,"48":20301,"36":24499,"24":32895,"12":58082}},{"down":50000,"fin":600000,"m":{"60":17200,"48":20150,"36":24317,"24":32650,"12":57650}},{"down":80000,"fin":570000,"m":{"60":16340,"48":19143,"36":23101,"24":31018,"12":54768}}]},{"id":"7746","name":"2025 Toyota Vios XLE","color":"Black","body":"Sedan","trans":"Automatic","km":25000,"kl":"","price":650000,"status":"","photo":true,"pk":[{"down":30000,"fin":604500,"m":{"60":17329,"48":20301,"36":24499,"24":32895,"12":58082}},{"down":50000,"fin":600000,"m":{"60":17200,"48":20150,"36":24317,"24":32650,"12":57650}},{"down":80000,"fin":570000,"m":{"60":16340,"48":19143,"36":23101,"24":31018,"12":54768}}]},{"id":"3781","name":"2021 Honda City S","color":"Red","body":"Sedan","trans":"Automatic","km":60341,"kl":"","price":620000,"status":"Reserved","photo":true,"pk":[{"down":30000,"fin":576600,"m":{"60":16529,"48":19508,"36":23368,"24":31377,"12":55402}},{"down":50000,"fin":570000,"m":{"60":16340,"48":19285,"36":23101,"24":31018,"12":54768}},{"down":80000,"fin":540000,"m":{"60":15480,"48":18270,"36":21885,"24":29385,"12":51885}}]},{"id":"5265","name":"2019 Hyundai Reina","color":"White","body":"Sedan","trans":"Manual","km":null,"kl":"","price":400000,"status":"","photo":true,"pk":[{"down":30000,"fin":370000,"m":{"48":12518,"36":14810,"24":19949,"12":35736}},{"down":50000,"fin":350000,"m":{"48":11842,"36":14010,"24":18871,"12":33804}},{"down":80000,"fin":320000,"m":{"48":10827,"36":12809,"24":17253,"12":30907}}]},{"id":"8241","name":"2024 Toyota Vios XLE","color":"Blue","body":"Sedan","trans":"Automatic","km":22000,"kl":"","price":590000,"status":"","photo":true,"pk":[{"down":30000,"fin":548700,"m":{"60":15729,"48":18427,"36":22238,"24":29858,"12":52721}},{"down":50000,"fin":540000,"m":{"60":15480,"48":18135,"36":21885,"24":29385,"12":51885}},{"down":80000,"fin":510000,"m":{"60":14620,"48":17128,"36":20669,"24":27753,"12":49003}}]},{"id":"4769","name":"2023 Toyota Vios XLE","color":"Black","body":"Sedan","trans":"Automatic","km":35000,"kl":"","price":565000,"status":"Reserved","photo":true,"pk":[{"down":30000,"fin":525450,"m":{"60":15063,"48":17646,"36":21295,"24":28593,"12":50487}},{"down":50000,"fin":515000,"m":{"60":14763,"48":17295,"36":20872,"24":28025,"12":49483}},{"down":80000,"fin":485000,"m":{"60":13903,"48":16288,"36":19656,"24":26392,"12":46600}}]},{"id":"4005","name":"2024 Toyota Vios XLE","color":"Silver","body":"Sedan","trans":"Automatic","km":27698,"kl":"","price":595000,"status":"","photo":true,"pk":[{"down":30000,"fin":553350,"m":{"60":15863,"48":18583,"36":22426,"24":30111,"12":53168}},{"down":50000,"fin":545000,"m":{"60":15623,"48":18303,"36":22088,"24":29657,"12":52365}},{"down":80000,"fin":515000,"m":{"60":14763,"48":17295,"36":20872,"24":28025,"12":49483}}]},{"id":"3588","name":"2026 Toyota Vios 1.3 XLE","color":"Silver","body":"Sedan","trans":"CVT","km":9059,"kl":"","price":685000,"status":"Reserved","photo":true,"pk":[{"down":30000,"fin":637050,"m":{"60":18262,"48":21394,"36":25818,"24":34666,"12":61210}},{"down":50000,"fin":635000,"m":{"60":18203,"48":21325,"36":25735,"24":34555,"12":61013}},{"down":80000,"fin":605000,"m":{"60":17343,"48":20318,"36":24519,"24":32922,"12":58130}}]},{"id":"8658","name":"2024 Nissan Almera VL","color":"White","body":"Sedan","trans":"Automatic","km":6000,"kl":"6K km","price":760000,"status":"","photo":true,"pk":[{"down":30000,"fin":706800,"m":{"60":20262,"48":23737,"36":28645,"24":38462,"12":67912}},{"down":50000,"fin":706800,"m":{"60":20262,"48":23737,"36":28645,"24":38462,"12":67912}},{"down":80000,"fin":680000,"m":{"60":19493,"48":22837,"36":27559,"24":37003,"12":65337}}]},{"id":"4935","name":"2024 Nissan Almera VL","color":"Blue","body":"Sedan","trans":"Automatic","km":11150,"kl":"","price":760000,"status":"","photo":true,"pk":[{"down":30000,"fin":706800,"m":{"60":20262,"48":23737,"36":28645,"24":38462,"12":67912}},{"down":50000,"fin":706800,"m":{"60":20262,"48":23737,"36":28645,"24":38462,"12":67912}},{"down":80000,"fin":680000,"m":{"60":19493,"48":22837,"36":27559,"24":37003,"12":65337}}]},{"id":"9985","name":"2024 Nissan Almera VL","color":"Blue","body":"Sedan","trans":"Automatic","km":6238,"kl":"","price":760000,"status":"","photo":true,"pk":[{"down":30000,"fin":706800,"m":{"60":20262,"48":23737,"36":28645,"24":38462,"12":67912}},{"down":50000,"fin":706800,"m":{"60":20262,"48":23737,"36":28645,"24":38462,"12":67912}},{"down":80000,"fin":680000,"m":{"60":19493,"48":22837,"36":27559,"24":37003,"12":65337}}]},{"id":"2162","name":"2025 Toyota Avanza 1.3 E","color":"Green","body":"SUV","trans":"CVT","km":13778,"kl":"","price":870000,"status":"Reserved","photo":true,"pk":[{"down":30000,"fin":809100,"m":{"60":23194,"48":27172,"36":32791,"24":44029,"12":77741}},{"down":50000,"fin":809100,"m":{"60":23194,"48":27172,"36":32791,"24":44029,"12":77741}},{"down":80000,"fin":790000,"m":{"60":22647,"48":26531,"36":32017,"24":42989,"12":75906}}]},{"id":"7352","name":"2018 Toyota Innova G Diesel","color":"Maroon","body":"SUV","trans":"Automatic","km":57000,"kl":"","price":830000,"status":"","photo":true,"pk":[{"down":30000,"fin":771900,"m":{"48":26116,"36":30897,"24":41618,"12":74553}},{"down":50000,"fin":771900,"m":{"48":26116,"36":30897,"24":41618,"12":74553}},{"down":80000,"fin":750000,"m":{"48":25375,"36":30021,"24":40438,"12":72438}}]},{"id":"3409","name":"2023 Toyota Rush GR-S","color":"White","body":"SUV","trans":"Automatic","km":37000,"kl":"","price":830000,"status":"","photo":true,"pk":[{"down":30000,"fin":771900,"m":{"60":22128,"48":25923,"36":31283,"24":42004,"12":74167}},{"down":50000,"fin":771900,"m":{"60":22128,"48":25923,"36":31283,"24":42004,"12":74167}},{"down":80000,"fin":750000,"m":{"60":21500,"48":25188,"36":30396,"24":40813,"12":72063}}]},{"id":"7942","name":"2023 Toyota Veloz V","color":"Black","body":"SUV","trans":"Automatic","km":46000,"kl":"46K km","price":900000,"status":"","photo":true,"pk":[{"down":30000,"fin":837000,"m":{"60":23994,"48":28109,"36":33922,"24":45547,"12":80422}},{"down":50000,"fin":837000,"m":{"60":23994,"48":28109,"36":33922,"24":45547,"12":80422}},{"down":80000,"fin":820000,"m":{"60":23507,"48":27538,"36":33233,"24":44622,"12":78788}}]},{"id":"6520","name":"2025 Toyota Hilux Tamaraw 2.4 FX","color":"White","body":"Utility Van","trans":"Manual","km":15000,"kl":"","price":880000,"status":"","photo":true,"pk":[{"down":30000,"fin":818400,"m":{"60":23461,"48":27485,"36":33168,"24":44535,"12":78635}},{"down":50000,"fin":818400,"m":{"60":23461,"48":27485,"36":33168,"24":44535,"12":78635}},{"down":80000,"fin":800000,"m":{"60":22933,"48":26867,"36":32422,"24":43533,"12":76867}}]},{"id":"6627","name":"2019 Honda BR-V 1.5 S","color":"Silver","body":"SUV","trans":"CVT","km":101996,"kl":"","price":580000,"status":"","photo":false,"pk":[{"down":30000,"fin":539400,"m":{"48":18250,"36":21591,"24":29083,"12":52097}},{"down":50000,"fin":530000,"m":{"48":17932,"36":21215,"24":28576,"12":51189}},{"down":80000,"fin":500000,"m":{"48":16917,"36":20014,"24":26958,"12":48292}}]},{"id":"6829","name":"2019 Honda BR-V 1.5 S","color":"Silver","body":"SUV","trans":"CVT","km":111054,"kl":"","price":580000,"status":"","photo":false,"pk":[{"down":30000,"fin":539400,"m":{"48":18250,"36":21591,"24":29083,"12":52097}},{"down":50000,"fin":530000,"m":{"48":17932,"36":21215,"24":28576,"12":51189}},{"down":80000,"fin":500000,"m":{"48":16917,"36":20014,"24":26958,"12":48292}}]},{"id":"5562","name":"2022 Toyota Avanza 1.3 E","color":"Silver","body":"SUV","trans":"CVT","km":80757,"kl":"","price":600000,"status":"","photo":false,"pk":[{"down":30000,"fin":558000,"m":{"60":15996,"48":18740,"36":22615,"24":30365,"12":53615}},{"down":50000,"fin":550000,"m":{"60":15767,"48":18471,"36":22290,"24":29929,"12":52846}},{"down":80000,"fin":520000,"m":{"60":14907,"48":17463,"36":21074,"24":28297,"12":49963}}]},{"id":"7010","name":"2026 Toyota Tamaraw","color":"White","body":"Utility Van","trans":"Manual","km":8000,"kl":"","price":900000,"status":"","photo":true,"pk":[{"down":30000,"fin":837000,"m":{"60":23994,"48":28109,"36":33922,"24":45547,"12":80422}},{"down":50000,"fin":837000,"m":{"60":23994,"48":28109,"36":33922,"24":45547,"12":80422}},{"down":80000,"fin":820000,"m":{"60":23507,"48":27538,"36":33233,"24":44622,"12":78788}}]}];
+
+const $=id=>document.getElementById(id);
+const esc=s=>String(s??"").replace(/[&<>"']/g,m=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[m]));
+const peso=n=>n==null?"—":"₱"+Math.round(n).toLocaleString("en-PH");
+const num=v=>{const x=String(v??"").replace(/[^0-9.]/g,"");return x===""?null:Number(x)};
+const safeId=s=>/^\d{1,6}$/.test(s)?s:null;
+
 function parseCSV(t){const R=[];let row=[],f="",q=false;
   for(let i=0;i<t.length;i++){const ch=t[i];
     if(q){if(ch==='"'){if(t[i+1]==='"'){f+='"';i++}else q=false}else f+=ch}
-    else if(ch==='"')q=true; else if(ch===','){row.push(f);f=""} else if(ch==='\n'||ch==='\r'){if(ch==='\r'&&t[i+1]==='\n')i++;row.push(f);R.push(row);row=[];f=""} else f+=ch}
-  if(f!==""||row.length){row.push(f);R.push(row)} return R}
-const num=v=>{const x=String(v||"").replace(/[^0-9.]/g,"");return x===""?null:Number(x)};
-function fromFeed(text){
-  const rows=parseCSV(text).filter(r=>r.some(x=>x.trim()!==""));const H=rows.shift().map(h=>h.trim());const ix=k=>H.indexOf(k);
-  const downs=[...new Set(H.filter(h=>/^af_\d+$/.test(h)).map(h=>+h.slice(3)))];
-  const allTerms=[...new Set(H.map(h=>h.match(/^m_\d+_(\d+)$/)).filter(Boolean).map(m=>+m[1]))].sort((a,b)=>b-a);
+    else if(ch==='"')q=true;else if(ch===','){row.push(f);f=""}
+    else if(ch==='\n'||ch==='\r'){if(ch==='\r'&&t[i+1]==='\n')i++;row.push(f);R.push(row);row=[];f=""}else f+=ch}
+  if(f!==""||row.length){row.push(f);R.push(row)}return R}
+
+function fromCSV(text){
+  const rows=parseCSV(text).filter(r=>r.some(x=>x.trim()));const H=rows.shift().map(h=>h.trim());
+  const downs=[...new Set(H.filter(h=>/^af_\d+$/.test(h)).map(h=>+h.slice(3)))].sort((a,b)=>a-b);
+  const terms=[...new Set(H.map(h=>h.match(/^m_\d+_(\d+)$/)).filter(Boolean).map(m=>+m[1]))].sort((a,b)=>b-a);
   const out=[];
-  for(const r of rows){const g=k=>(r[ix(k)]||"").trim();
-    const id=g("ref").replace(/^'/,"");const st=g("status");if(!id||/^hidden$/i.test(st)||!g("name"))continue;
-    const cols=downs.map(d=>{const m={};allTerms.forEach(n=>{const v=num(g(`m_${d}_${n}`));if(v!=null)m[n]=v});
-      return {label:`₱${d/1000}K down`,down:d,fin:num(g(`af_${d}`)),m}});
-    const terms=allTerms.filter(n=>cols.some(c=>c.m[n]!=null));
-    const name=g("name");
-    out.push({id,name,color:g("color"),body:g("body"),trans:g("trans"),km:num(g("km")),kl:g("km_label"),price:num(g("price")),
-      status:/^available$/i.test(st)?"":st,year:+name.slice(0,4),photo:/^yes$/i.test(g("photo")),feed:{terms,cols}});
+  for(const r of rows){const g=k=>{const i=H.indexOf(k);return i<0?"":(r[i]||"").trim()};
+    const id=safeId(g("ref").replace(/^'/,""));const st=g("status");
+    if(!id||!g("name")||/^hidden$/i.test(st))continue;
+    out.push({id,name:g("name"),color:g("color"),body:g("body"),trans:g("trans"),km:num(g("km")),kl:g("km_label"),
+      price:num(g("price")),status:/^available$/i.test(st)?"":st,photo:/^yes$/i.test(g("photo")),
+      pk:downs.map(d=>({down:d,fin:num(g("af_"+d)),m:Object.fromEntries(terms.map(n=>[n,num(g(`m_${d}_${n}`))]).filter(x=>x[1]!=null))}))});
   }
   return out;
 }
-if(SHEET_CSV) fetch(SHEET_CSV,{cache:"no-store"}).then(r=>{if(!r.ok)throw r.status;return r.text()}).then(t=>{
-  const F=fromFeed(t);if(!F.length)throw "empty";C=F;initUI();render();route();
-  try{$("asof").textContent="Prices as of "+new Date().toLocaleDateString("en-PH",{month:"long",day:"numeric",year:"numeric"})+" · subject to change without notice"}catch(_){}
-}).catch(e=>console.warn("Using built-in car list; sheet feed not loaded:",e));
+
+let CARS=SNAPSHOT;
+const hasPhoto=c=>c.photo&&!BORROWED.has(c.id);
+const km=c=>c.km==null?"Mileage on request":(c.kl||c.km.toLocaleString("en-PH")+" km");
+const bestMonthly=c=>{const p=c.pk.find(p=>p.down===80000)||c.pk[c.pk.length-1];if(!p)return null;
+  const t=Object.keys(p.m).map(Number).sort((a,b)=>b-a)[0];return t?{v:p.m[t],t,down:Math.max(p.down,c.price-p.fin)}:null};
+const placeholder=c=>`<svg viewBox="0 0 400 300" width="100%" height="100%" role="img" aria-label="Photo coming soon"><rect width="400" height="300" fill="#eef0f3"/><path d="M92 196q0-24 26-27l34-3q22-38 64-38h42q30 0 50 33l26 5q18 4 18 22v12q0 8-8 8H100q-8 0-8-8z" fill="#d5dae1"/><circle cx="142" cy="210" r="20" fill="#9aa5b4"/><circle cx="292" cy="210" r="20" fill="#9aa5b4"/><text x="200" y="268" text-anchor="middle" font-family="Inter,sans-serif" font-size="15" fill="#7b8696">Photos coming soon</text></svg>`;
+const img=(c,lazy=true)=>hasPhoto(c)?`<img src="photos/${c.id}.jpg" alt="${esc(c.color+" "+c.name)}" width="1000" height="750"${lazy?' loading="lazy"':""}>`:placeholder(c);
+
+function renderAll(){
+  const avail=CARS.filter(c=>!c.status),res=CARS.filter(c=>c.status);
+  const minP=Math.min(...CARS.map(c=>c.price).filter(Boolean));
+  document.querySelectorAll('[data-n="total"]').forEach(e=>e.textContent=CARS.length);
+  document.querySelectorAll('[data-n="min"]').forEach(e=>e.textContent=peso(minP));
+  document.querySelectorAll('[data-count-cta]').forEach(e=>e.textContent=`See all ${CARS.length} cars`);
+  document.querySelectorAll('[data-count-link]').forEach(e=>e.textContent=`See all ${CARS.length} cars`);
+
+  /* rail: available cars with their own photo first, then the rest */
+  const rail=[...avail.filter(hasPhoto),...avail.filter(c=>!hasPhoto(c)),...res.filter(hasPhoto)].slice(0,10);
+  $("rail").innerHTML=rail.map(c=>{const b=bestMonthly(c);return `<a class="car" href="cars.html#car-${c.id}">
+    <div class="ph">${img(c)}${c.status?`<span class="tag">${esc(c.status)}</span>`:""}</div>
+    <div class="bd"><h3>${esc(c.name)}</h3><span class="sp">${esc(c.color)} · ${esc(c.trans||c.body)} · ${esc(km(c))}</span>
+    <span class="pr">${peso(c.price)}</span>
+    ${b?`<span class="mo"><b>${peso(b.v)}/mo</b> for ${b.t} months with ${peso(b.down)} down</span>`:""}</div></a>`}).join("");
+
+  /* budget bands */
+  const B=[["Under ₱600,000",0,599999],["₱600,000 – ₱799,999",600000,799999],["₱800,000 and up",800000,1e12]];
+  $("bands").innerHTML=B.map(([lab,lo,hi])=>{const L=CARS.filter(c=>c.price>=lo&&c.price<=hi).sort((a,b)=>a.price-b.price);
+    return `<a class="band" href="cars.html"><span class="rng">${lab}</span><div class="n">${L.length}<small>${L.length===1?"car":"cars"}</small></div>
+    <ul>${L.slice(0,4).map(c=>`<li><span>${esc(c.name)}</span><span>${peso(c.price)}</span></li>`).join("")}${L.length>4?`<li><span>and ${L.length-4} more</span><span></span></li>`:""}</ul></a>`}).join("");
+
+  /* reserved */
+  document.querySelectorAll('[data-n="reserved"]').forEach(e=>e.textContent=res.length);
+  document.querySelectorAll('[data-n="reservedText"]').forEach(e=>e.textContent=`${res.length} of our ${CARS.length} cars`);
+  $("rlist").innerHTML=res.map(c=>`<a href="cars.html#car-${c.id}">${esc(c.name)} · ref ${c.id}</a>`).join("");
+  document.querySelector(".moving").hidden=!res.length;
+
+  /* calculator */
+  const sel=$("carpick"),prev=sel.value;
+  const opts=[...avail,...res].filter(c=>c.pk.length);
+  sel.innerHTML=opts.map(c=>`<option value="${c.id}">${esc(c.name)} · ${peso(c.price)}${c.status?" ("+esc(c.status)+")":""}</option>`).join("");
+  if(opts.some(c=>c.id===prev))sel.value=prev;else{const d=opts.find(hasPhoto);if(d)sel.value=d.id}
+  calc();
+}
+
+let pkgIdx=0;
+function calc(){
+  const c=CARS.find(x=>x.id===$("carpick").value);if(!c)return;
+  $("chosen").innerHTML=img(c,false);$("cprice").innerHTML=peso(c.price)+" <small>cash price</small>";
+  if(pkgIdx>=c.pk.length)pkgIdx=0;
+  $("pkgs").innerHTML=c.pk.map((p,i)=>{const real=Math.max(p.down,c.price-p.fin);
+    return `<button type="button" class="pkg" data-i="${i}" aria-pressed="${i===pkgIdx}">
+      <span class="pn">₱${p.down/1000}K package</span><span class="pd">${peso(real)} down</span>
+      <span class="pf">${peso(p.fin)} financed</span>${real>p.down?`<span class="warn">Needs ${peso(real)} down: the 7% minimum</span>`:""}</button>`}).join("");
+  const p=c.pk[pkgIdx],T=[60,48,36,24,12];
+  $("terms").innerHTML=T.map(n=>{const v=p.m[n];return `<div class="term${v==null?" na":""}"><div class="tm">${n} months</div><div class="tv">${v==null?"n/a":peso(v)}</div></div>`}).join("");
+}
+$("carpick").addEventListener("change",()=>{pkgIdx=0;calc()});
+$("pkgs").addEventListener("click",e=>{const b=e.target.closest(".pkg");if(!b)return;pkgIdx=+b.dataset.i;calc();
+  document.querySelector(`.pkg[data-i="${pkgIdx}"]`).focus()});
+
+document.querySelectorAll("[data-rail]").forEach(b=>b.addEventListener("click",()=>{
+  const r=$("rail"),card=r.querySelector(".car");r.scrollBy({left:(card?card.offsetWidth+20:300)*+b.dataset.rail*2,behavior:matchMedia("(prefers-reduced-motion:reduce)").matches?"auto":"smooth"})}));
+
+const top=$("top");const onScroll=()=>top.classList.toggle("solid",scrollY>40);addEventListener("scroll",onScroll,{passive:true});onScroll();
+
+renderAll();
+fetch(SHEET_CSV,{cache:"no-store"}).then(r=>{if(!r.ok)throw r.status;return r.text()}).then(t=>{
+  const F=fromCSV(t);if(!F.length)throw "empty";CARS=F;renderAll();$("src").textContent="Stock updates live from our inventory sheet.";
+}).catch(e=>console.warn("Using saved car list; sheet feed not loaded:",e));
 }
 </script>
 </body>
