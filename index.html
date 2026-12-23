@@ -896,13 +896,15 @@ addEventListener("hashchange",route);
 const top=$("top");const onScroll=()=>top.classList.toggle("solid",scrollY>40);addEventListener("scroll",onScroll,{passive:true});onScroll();
 
 renderAll();
-/* Stock comes from stock.csv, a copy of the inventory sheet that a GitHub job refreshes every 15 minutes,
-   so visitors never hit Google directly. If that copy can't load, ask the sheet itself; if that fails too,
-   the list built into this page stays. The ?v= changes every 5 minutes so caches can't serve an old copy for long. */
-const getCSV=u=>fetch(u,{cache:"no-cache"}).then(r=>{if(!r.ok)throw r.status;return r.text()}).then(t=>{const F=fromCSV(t);if(!F.length)throw "empty";return F});
-getCSV("stock.csv?v="+Math.floor(Date.now()/3e5)).catch(e=>{console.warn("Stock copy not loaded, asking the sheet:",e);return getCSV(SHEET_CSV)}).then(F=>{
-  CARS=F;renderAll();$("src").textContent="Stock updates every 15 minutes from our inventory sheet.";
-}).catch(e=>console.warn("Using saved car list; sheet feed not loaded:",e));
+/* Stock comes straight from the inventory sheet. If Google refuses or takes over 5 seconds, use stock.csv,
+   a copy that a GitHub job refreshes every few hours. If that fails too, the list built into this page stays. */
+const getCSV=(u,ms)=>{const ac=new AbortController(),t=setTimeout(()=>ac.abort(),ms);
+  return fetch(u,{cache:"no-cache",signal:ac.signal}).then(r=>{if(!r.ok)throw r.status;return r.text()}).then(x=>{const F=fromCSV(x);if(!F.length)throw "empty";return F}).finally(()=>clearTimeout(t))};
+const showStock=(F,note)=>{CARS=F;renderAll();$("src").textContent=note};
+getCSV(SHEET_CSV,5000).then(F=>showStock(F,"Stock updates live from our inventory sheet."))
+.catch(e=>{console.warn("Sheet not loaded, using the saved copy:",e);
+  return getCSV("stock.csv?v="+Math.floor(Date.now()/3e5),10000).then(F=>showStock(F,"Showing our last saved stock list. Call us to confirm availability."))})
+.catch(e=>console.warn("Using the built-in car list:",e));
 }
 </script>
 <script src="lane-drift.js"></script>

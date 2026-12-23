@@ -1,5 +1,6 @@
-# Every 15 minutes, copy the published inventory sheet into stock.csv.
-# Visitors then load stock from this site instead of from Google directly.
+# Copy the published inventory sheet into stock.csv, the site's backup for when
+# Google is slow or refuses. Asks for every 15 minutes, but GitHub delays
+# scheduled jobs and in practice runs it every few hours.
 # Only commits when the sheet actually changed.
 name: Stock snapshot
 
