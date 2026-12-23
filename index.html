@@ -792,7 +792,7 @@ function renderCar(c){
         <p class="cdx-spec"><b>${esc(c.color)}</b> · ${esc(c.body)} · ${esc(c.trans||"Ask us")} · ${esc(km(c))} · Ref ${c.id}</p></div>
         <div class="cdx-price"><div class="v">${peso(c.price)}</div><small>cash price</small></div></div>
     ${cols.length?`<div class="cd-pkg cdx-in"><h3>Payment packages</h3>
-      <p class="cd-note">Estimated monthly payments through JACCS, with the full balance financed after your down payment. Subject to credit approval.</p>
+      <p class="cd-note">Subject to credit approval.</p>
       <div class="cd-scroll"><table><thead><tr><th>Package</th>${cols.map(p=>`<th>₱${p.down/1000}K<span class="pk-s"> package</span><small>${peso(p.real)} down</small></th>`).join("")}</tr></thead><tbody>
       <tr class="sub"><td>Amount financed</td>${cols.map(p=>`<td>${peso(p.fin)}</td>`).join("")}</tr>
       ${cols.some(p=>p.real>p.down)?`<tr class="sub"><td>Down payment</td>${cols.map(p=>`<td class="${p.real>p.down?"needs":""}">${peso(p.real)}</td>`).join("")}</tr>`:""}
